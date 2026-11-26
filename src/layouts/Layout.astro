@@ -18,14 +18,14 @@ interface Props {
 }
 
 const {
-  title = "DOCUMENTALISTA - Sistema Online para Despachantes de Veículos e Vistorias",
-  description = "O Documentalista é um sistema online simples e eficiente feito para facilitar a vida e o dia a dia dos Despachantes de Veículos e empresas de Vistoria.",
+  title = "DOCUMENTALISTA - Sistema Online para Despachantes e Documentalistas Imobiliários",
+  description = "O Documentalista é um sistema online simples e eficiente feito para facilitar a vida e o dia a dia dos Despachantes Imobiliários, Documentalistas e Regularização de Imóveis.",
   canonicalUrl,
   image = "/assets/images/imagem-site-documentalista.jpg",
   type = "website",
   articleDate,
   articleAuthor,
-  keywords = "sistema para despachante, software despachante documentalista, despachante de veículos, ordem de serviço despachante, consulta veicular, vistoria veicular, gestão de despachante"
+  keywords = "sistema para despachante imobiliario, software documentalista imobiliario, despachante imobiliario, gestao de processos imobiliarios, regularizacao de imoveis, certidoes imobiliarias, cartorio de registro de imoveis, ordem de servico imobiliaria, ITBI, escrituras e registros, assessoria imobiliaria, correspondente bancario"
 } = Astro.props;
 
 const canonical = canonicalUrl || (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : new URL(Astro.url.pathname, Astro.url).href);
@@ -38,7 +38,7 @@ const baseSchemas: any[] = [
     "name": "DOCUMENTALISTA",
     "url": "https://documentalista.com.br",
     "logo": "https://documentalista.com.br/assets/images/logo.svg",
-    "description": "Software online de gestão para despachantes de veículos e vistorias veiculares.",
+    "description": "Software online de gestão para despachantes imobiliários, documentalistas e regularização de imóveis.",
     "contactPoint": [
       {
         "@type": "ContactPoint",
@@ -62,7 +62,7 @@ const baseSchemas: any[] = [
     "name": "DOCUMENTALISTA",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web, Windows, macOS, Android, iOS",
-    "description": "Sistema online simples e eficiente para gestão de despachantes de veículos, emissão de documentos, ordens de serviço, consultas veiculares e controle financeiro.",
+    "description": "Sistema online simples e eficiente para gestão de processos imobiliários, despachantes e documentalistas, ordens de serviço, controle de certidões, cartórios, ITBI e financeiro.",
     "url": "https://documentalista.com.br",
     "offers": {
       "@type": "Offer",
@@ -241,8 +241,8 @@ if (type === 'article') {
     ))}
 
     <!-- Preload Critical LCP Hero Images -->
-    <link rel="preload" as="image" href="/assets/images/Deskto-hero-documentalista-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/images/Deskto-hero-documentalista.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/images/hero-documentalista-imobiliario-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/images/hero-documentalista-imobiliario.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
 
     <!-- CDN & Fonts Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
