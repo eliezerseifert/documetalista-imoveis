@@ -18,6 +18,7 @@ const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
     canonicalUrl={`https://imobiliario.documentalista.com.br/blog/${post.slug}`}
     image={post.image}
     type="article"
+    noindex={true}
     articleDate={post.date}
     articleAuthor={post.author}
     keywords={post.tags && post.tags.length > 0 ? post.tags.join(', ') : 'despachante de veículos, blog documentalista, gestão de despachante'}

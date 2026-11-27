@@ -1,66 +1,174 @@
 ---
 // src/pages/index.astro
-import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+
+const faqItems = [
+    {
+        question:
+            "Como funciona o software para esteira de crédito imobiliário e correspondente bancário (Coban / Caixa Aqui)?",
+        answer: "O Documentalista funciona como uma esteira de crédito imobiliário completa para despachantes e correspondentes bancários. Você organiza desde a simulação e o checklist de documentos dos proponentes (comprador e vendedor) até a aprovação de crédito, assinatura do contrato habitacional e envio ao cartório de registro de imóveis, com controle de status e prazos em tempo real.",
+    },
+    {
+        question:
+            "O sistema atende processos de regularização de imóveis, REURB e usucapião extrajudicial?",
+        answer: "Sim. O sistema foi desenvolvido para lidar com processos técnicos e complexos de regularização fundiária urbana (REURB), usucapião extrajudicial em tabelionatos e cartórios de registro de imóveis, averbação de habite-se, desdobros, desmembramentos e conferência de certidões de confrontantes.",
+    },
+    {
+        question:
+            "Como o sistema substitui as planilhas de controle de processos e financiamento imobiliário?",
+        answer: "As tradicionais planilhas de Excel ou Google Sheets geram risco de esquecimento de prazos de certidões e notas de devolução de cartórios. O Documentalista centraliza tudo na nuvem com alertas de validade, esteira visual de etapas, envio seguro de documentos pelo cliente e relatórios gerenciais em PDF e Excel a um clique.",
+    },
+    {
+        question:
+            "Como funciona o checklist e a plataforma de envio de documentos para compra e venda de imóvel?",
+        answer: "Você pode gerar checklists inteligentes para cada tipo de transação imobiliária (à vista, financiado, doação, inventário). O sistema gera um link seguro e exclusivo que você envia pelo WhatsApp para o cliente digitalizar e enviar os documentos direto do smartphone.",
+    },
+    {
+        question:
+            "O sistema é indicado para a gestão de pós-venda imobiliário em imobiliárias e construtoras?",
+        answer: "Sim. Imobiliárias que contam com setor interno de documentação e construtoras usam o Documentalista para o pós-venda: controle de emissão de guias de ITBI, elaboração de minutas de escrituras, acompanhamento de contratos de financiamento e registros definitivos até a entrega das chaves.",
+    },
+    {
+        question:
+            "Como é feito o controle de prazos de certidões imobiliárias e exigências cartorárias?",
+        answer: "Você cadastra as certidões necessárias para cada imóvel ou processo (ônus reais, ações reipersecutórias, CNDs fiscais, cíveis e trabalhistas) e o sistema monitora as datas de expedição e validade, evitando perda de prazos de prenotação e retrabalho em cartório.",
+    },
+    {
+        question: "Posso cancelar quando quiser?",
+        answer: "Sim. O Documentalista não exige contratos de fidelidade nem cobra taxas de cancelamento. Você só paga enquanto utilizar e estiver satisfeito com o serviço.",
+    },
+    {
+        question: "Além da mensalidade tenho algum custo a mais?",
+        answer: "Não. Você paga apenas a mensalidade do plano escolhido de acordo com a quantidade de usuários contratada para a sua empresa.",
+    },
+    {
+        question:
+            "Como é garantida a segurança dos documentos, certidões e dados dos clientes?",
+        answer: "Utilizamos servidores seguros em nuvem com criptografia SSL/TLS de ponta a ponta, backups automáticos diários e estrita conformidade com a Lei Geral de Proteção de Dados (LGPD).",
+    },
+];
+
+const seoKeywords =
+    "software esteira de crédito imobiliário, controle de processos de financiamento imobiliário, sistema acompanhamento de escrituras e registros, gestão de pós-venda imobiliário, sistema para emissão de certidões imobiliárias, consulta de matrícula de imóvel online, automação de certidões negativas imóveis, robô busca certidões cartório, software checklist documentação imobiliária, sistema organização documentos compra e venda imóvel, plataforma envio de documentos financiamento, sistema para regularização de imóveis, software para gestão de REURB, sistema para processos de usucapião extrajudicial, software controle de averbação e habite-se, sistema para correspondente Caixa Aqui, CRM para correspondente bancário imobiliário, gestão de contratos habitacionais, planilha controle de processos despachante imobiliário, planilha acompanhamento de financiamento imobiliário, checklist documentos compra e venda imóvel pdf, como organizar processos de regularização de imóveis, como controlar prazos de certidões imobiliárias, sistema para despachante imobiliario, software documentalista imobiliario";
 ---
 
 <Layout
-    title="DOCUMENTALISTA - Sistema Online para Despachantes e Documentalistas Imobiliários"
-    description="Software online completo para despachante imobiliário e documentalista. Gestão de processos em cartórios, controle de certidões, emissão de documentos em PDF, ITBI e financeiro."
+    title="DOCUMENTALISTA - Sistema para Despachantes Imobiliários, Esteira de Crédito e Regularização"
+    description="Software online para despachante imobiliário, esteira de crédito imobiliário, correspondentes bancários, regularização de imóveis (REURB, usucapião), acompanhamento de escrituras e certidões."
     canonicalUrl="https://imobiliario.documentalista.com.br/"
+    keywords={seoKeywords}
+    faqSchema={faqItems}
 >
     <main>
         <!-- Hero Section -->
         <section class="hero" id="home">
             <div class="container hero-grid">
-
                 <!-- Left Content -->
                 <div class="hero-content">
-
                     <div class="hero-pill-badge g-fade-up">
                         <span>10 Anos de Experiência</span>
                     </div>
 
                     <h1 class="g-fade-up g-delay-1">
-                        Sistema Online para <span class="gradient-text">Despachantes Imobiliários</span> e Documentalistas.
+                        Sistema Online para{" "}
+                        <span class="gradient-text">
+                            Despachantes Imobiliários
+                        </span>{" "}
+                        e Documentalistas.
                     </h1>
 
                     <p class="subheadline g-fade-up g-delay-2">
-                        O Documentalista é o sistema online completo feito para simplificar a gestão de processos, certidões, escrituras e regularização de imóveis em cartórios e prefeituras.
+                        O Documentalista é o sistema online completo feito para
+                        simplificar{" "}
+                        <strong>
+                            esteiras de crédito imobiliário, regularização de
+                            imóveis (REURB), certidões, escrituras e processos
+                        </strong>{" "}
+                        em cartórios, prefeituras e correspondentes bancários.
                     </p>
 
                     <div class="hero-ctas g-fade-up g-delay-3">
-                        <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="secondary">
-                            Experimente 15 dias grátis <i class="fa-solid fa-arrow-right"></i>
+                        <Button
+                            href="https://app.documentalista.com.br/register?type=p"
+                            target="_blank"
+                            variant="secondary"
+                        >
+                            Experimente 15 dias grátis{" "}
+                            <i class="fa-solid fa-arrow-right"></i>
                         </Button>
-                        <Button href="https://wa.me/5547991278324" target="_blank" variant="outline">
+                        <Button
+                            href="https://wa.me/5547991278324"
+                            target="_blank"
+                            variant="outline"
+                        >
                             Conversar com especialista
                         </Button>
                     </div>
 
                     <div class="trust-box g-fade-up g-delay-4">
                         <div class="trust-item">
-                            <i class="fa-solid fa-check-circle"></i> 15 Dias grátis para testar
+                            <i class="fa-solid fa-check-circle"></i> 15 Dias
+                            grátis para testar
                         </div>
                         <div class="trust-item">
-                            <i class="fa-solid fa-check-circle"></i> Sem cartão de crédito
+                            <i class="fa-solid fa-check-circle"></i> Sem cartão
+                            de crédito
                         </div>
                         <div class="trust-item">
-                            <i class="fa-solid fa-check-circle"></i> Cancelamento livre
+                            <i class="fa-solid fa-check-circle"></i>{" "}
+                            Cancelamento livre
                         </div>
+                    </div>
+
+                    <div class="hero-tags-bar g-fade-up g-delay-4">
+                        <span class="hero-tag-item">
+                            <i class="fa-solid fa-landmark"></i> Esteira de
+                            Crédito & Coban
+                        </span>
+                        <span class="hero-tag-item">
+                            <i class="fa-solid fa-map-location-dot"></i> REURB &
+                            Usucapião
+                        </span>
+                        <span class="hero-tag-item">
+                            <i class="fa-solid fa-file-shield"></i> Certidões &
+                            Diligências
+                        </span>
+                        <span class="hero-tag-item">
+                            <i class="fa-solid fa-handshake"></i> Pós-Venda
+                            Imobiliário
+                        </span>
                     </div>
                 </div>
 
                 <!-- Right Visual -->
                 <div class="hero-visual-container">
                     <div class="hero-visual g-fade-in g-delay-5">
-                        <div class="image-wrapper" data-tilt data-tilt-max="5" data-tilt-speed="400"
-                            data-tilt-perspective="1000">
+                        <div
+                            class="image-wrapper"
+                            data-tilt
+                            data-tilt-max="5"
+                            data-tilt-speed="400"
+                            data-tilt-perspective="1000"
+                        >
                             <picture>
-                                <source media="(max-width: 768px)" srcset="/assets/images/hero-documentalista-imobiliario-mobile.webp" type="image/webp">
-                                <source srcset="/assets/images/hero-documentalista-imobiliario.webp" type="image/webp">
-                                <img src="/assets/images/hero-documentalista-imobiliario.png"
-                                    alt="Software DOCUMENTALISTA - Sistema online para despachante imobiliário e documentalista" width="800" height="800" fetchpriority="high" decoding="async">
+                                <source
+                                    media="(max-width: 768px)"
+                                    srcset="/assets/images/hero-documentalista-imobiliario-mobile.webp"
+                                    type="image/webp"
+                                />
+                                <source
+                                    srcset="/assets/images/hero-documentalista-imobiliario.webp"
+                                    type="image/webp"
+                                />
+                                <img
+                                    src="/assets/images/hero-documentalista-imobiliario.png"
+                                    alt="Software DOCUMENTALISTA - Sistema online para despachante imobiliário e documentalista"
+                                    width="800"
+                                    height="800"
+                                    fetchpriority="high"
+                                    decoding="async"
+                                />
                             </picture>
                         </div>
 
@@ -76,28 +184,50 @@ import Button from '../components/Button.astro';
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
 
         <!-- Features Section (Abas & Tópicos Estilo ClickGarage) -->
         <section id="funcionalidades" class="features-section">
             <div class="container">
-                <div class="features-header scroll-anim text-center" style="margin-bottom: 2.5rem; text-align: center;">
-                    <h2>Projetado para as necessidades do Despachante Imobiliário</h2>
-                    <p class="subheadline" style="max-width: 760px; margin: 0.8rem auto 0 auto;">
-                        Desenvolvemos o Documentalista pensando em cada etapa da documentação imobiliária: desde o levantamento de certidões até o registro final em cartório.
+                <div
+                    class="features-header scroll-anim text-center"
+                    style="margin-bottom: 2.5rem; text-align: center;"
+                >
+                    <h2>
+                        Projetado para as necessidades do Despachante
+                        Imobiliário
+                    </h2>
+                    <p
+                        class="subheadline"
+                        style="max-width: 760px; margin: 0.8rem auto 0 auto;"
+                    >
+                        Desenvolvemos o Documentalista pensando em cada etapa da
+                        documentação imobiliária: desde o levantamento de
+                        certidões até o registro final em cartório.
                     </p>
                 </div>
 
                 <!-- Abas de Navegação -->
                 <div class="features-tabs-nav scroll-anim">
-                    <button class="tab-btn active" data-tab="tab-cadastros">Cadastros</button>
-                    <button class="tab-btn" data-tab="tab-os">Ordens de Serviço</button>
-                    <button class="tab-btn" data-tab="tab-gerador-documentos">Gerador de Documentos</button>
-                    <button class="tab-btn" data-tab="tab-documentos">Documentos & Recibos</button>
-                    <button class="tab-btn" data-tab="tab-financeiro">Financeiro</button>
-                    <button class="tab-btn" data-tab="tab-relatorios">Relatórios</button>
+                    <button class="tab-btn active" data-tab="tab-cadastros">
+                        Cadastros
+                    </button>
+                    <button class="tab-btn" data-tab="tab-os">
+                        Ordens de Serviço
+                    </button>
+                    <button class="tab-btn" data-tab="tab-gerador-documentos">
+                        Gerador de Documentos
+                    </button>
+                    <button class="tab-btn" data-tab="tab-documentos">
+                        Documentos & Recibos
+                    </button>
+                    <button class="tab-btn" data-tab="tab-financeiro">
+                        Financeiro
+                    </button>
+                    <button class="tab-btn" data-tab="tab-relatorios">
+                        Relatórios
+                    </button>
                 </div>
 
                 <!-- Painéis de Conteúdo das Abas -->
@@ -107,19 +237,55 @@ import Button from '../components/Button.astro';
                         <div class="tab-text-side">
                             <h3>🏡 Gestão de Clientes, Imóveis & Matrículas</h3>
                             <p>
-                                Área intuitiva para cadastrar compradores, vendedores, corretores parceiros e imóveis com recursos exclusivos. Proporciona <strong>maior controle, organização e agilidade</strong> no levantamento de dados e histórico de propriedades.
+                                Área intuitiva para cadastrar compradores,
+                                vendedores, corretores parceiros e imóveis com
+                                recursos exclusivos. Proporciona{" "}
+                                <strong>
+                                    maior controle, organização e agilidade
+                                </strong>{" "}
+                                no levantamento de dados e histórico de
+                                propriedades.
                             </p>
                             <ul class="tab-topics-list">
-                                <li><i class="fa-solid fa-circle-check"></i> Cadastro rápido de partes (PF/PJ) com CPF/CNPJ, estado civil e regime de bens</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Vínculo direto com dados do imóvel: número de matrícula, cartório (RI) e inscrição municipal/IPTU</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Busca instantânea e organização centralizada de proprietários e histórico de transações</li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Cadastro rápido de partes (PF/PJ) com
+                                    CPF/CNPJ, estado civil e regime de bens
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Vínculo direto com dados do imóvel: número
+                                    de matrícula, cartório (RI) e inscrição
+                                    municipal/IPTU
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Busca instantânea e organização centralizada
+                                    de proprietários e histórico de transações
+                                </li>
                             </ul>
-                            <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">Testar 15 dias grátis</Button>
+                            <Button
+                                href="https://app.documentalista.com.br/register?type=p"
+                                target="_blank"
+                                variant="primary"
+                            >
+                                Testar 15 dias grátis
+                            </Button>
                         </div>
                         <div class="tab-visual-side">
                             <picture>
-                                <source srcset="/assets/images/gestao-de-imoveis.webp" type="image/webp">
-                                <img src="/assets/images/gestao-de-imoveis.png" alt="Gestão de cadastros de clientes e imóveis no software Documentalista" width="800" height="422" loading="lazy" decoding="async">
+                                <source
+                                    srcset="/assets/images/gestao-de-imoveis.webp"
+                                    type="image/webp"
+                                />
+                                <img
+                                    src="/assets/images/gestao-de-imoveis.png"
+                                    alt="Gestão de cadastros de clientes e imóveis no software Documentalista"
+                                    width="800"
+                                    height="422"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </picture>
                         </div>
                     </div>
@@ -127,41 +293,129 @@ import Button from '../components/Button.astro';
                     <!-- Tab 2: Ordens de Serviço -->
                     <div class="tab-panel" id="tab-os">
                         <div class="tab-text-side">
-                            <h3>📋 Ordens de Serviço & Processos Imobiliários</h3>
+                            <h3>
+                                📋 Ordens de Serviço & Esteira de Processos
+                                Imobiliários
+                            </h3>
                             <p>
-                                Acompanhe e gerencie cada processo de <strong>compra e venda, escritura, financiamento ou regularização</strong> em tempo real. Controle etapas, prazos de exigência de cartório, custas e status de conclusão.
+                                Acompanhe e gerencie cada processo de{" "}
+                                <strong>
+                                    compra e venda, escritura, esteira de
+                                    crédito imobiliário, financiamento
+                                    habitacional ou regularização (REURB)
+                                </strong>{" "}
+                                em tempo real. Controle etapas, prazos de
+                                exigência de cartório, custas e status de
+                                conclusão.
                             </p>
                             <ul class="tab-topics-list">
-                                <li><i class="fa-solid fa-circle-check"></i> Emissão rápida de Ordens de Serviço personalizadas para cada tipo de trâmite imobiliário</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Controle de prazos, taxas municipais (ITBI), emolumentos e etapas do processo</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Acompanhamento transparente do status para o cliente e imobiliárias parceiras</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Digitalize os documentos no sistema ou envie o link seguro para que seu cliente faça o envio pelo celular.</li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Emissão rápida de Ordens de Serviço
+                                    personalizadas para cada tipo de trâmite
+                                    imobiliário e financiamento
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Controle de prazos, taxas municipais (ITBI),
+                                    emolumentos, averbações de habite-se e
+                                    etapas do processo
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Acompanhamento transparente do status para
+                                    clientes, correspondentes bancários e
+                                    imobiliárias parceiras
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Plataforma com link seguro para o cliente
+                                    digitalizar e enviar documentos de
+                                    financiamento pelo celular.
+                                </li>
                             </ul>
-                            <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">Testar 15 dias grátis</Button>
+                            <Button
+                                href="https://app.documentalista.com.br/register?type=p"
+                                target="_blank"
+                                variant="primary"
+                            >
+                                Testar 15 dias grátis
+                            </Button>
                         </div>
-                        <div class="tab-visual-side tab-carousel" id="osCarousel" aria-roledescription="carousel" aria-label="Imagens de Ordens de Serviço e Digitalização">
+                        <div
+                            class="tab-visual-side tab-carousel"
+                            id="osCarousel"
+                            aria-roledescription="carousel"
+                            aria-label="Imagens de Ordens de Serviço e Digitalização"
+                        >
                             <div class="tab-carousel-track">
-                                <div class="tab-carousel-slide active" data-slide-index="0" aria-label="Tela de Gestão de Ordens de Serviço">
+                                <div
+                                    class="tab-carousel-slide active"
+                                    data-slide-index="0"
+                                    aria-label="Tela de Gestão de Ordens de Serviço"
+                                >
                                     <picture>
-                                        <source srcset="/assets/images/ordens-de-servico.webp" type="image/webp">
-                                        <img src="/assets/images/ordens-de-servico.png" alt="Controle e emissão de ordens de serviço para despachantes imobiliários" width="800" height="457" loading="lazy" decoding="async">
+                                        <source
+                                            srcset="/assets/images/ordens-de-servico.webp"
+                                            type="image/webp"
+                                        />
+                                        <img
+                                            src="/assets/images/ordens-de-servico.png"
+                                            alt="Controle e emissão de ordens de serviço para despachantes imobiliários"
+                                            width="800"
+                                            height="457"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
                                     </picture>
                                 </div>
-                                <div class="tab-carousel-slide" data-slide-index="1" aria-label="Tela de Digitalização de Documentos e Envio pelo Cliente">
+                                <div
+                                    class="tab-carousel-slide"
+                                    data-slide-index="1"
+                                    aria-label="Tela de Digitalização de Documentos e Envio pelo Cliente"
+                                >
                                     <picture>
-                                        <source srcset="/assets/images/digitalizacao-de-documentos.webp" type="image/webp">
-                                        <img src="/assets/images/digitalizacao-de-documentos.jpg" alt="Digitalização de documentos no sistema ou envio de link para o cliente" width="1000" height="519" loading="lazy" decoding="async">
+                                        <source
+                                            srcset="/assets/images/digitalizacao-de-documentos.webp"
+                                            type="image/webp"
+                                        />
+                                        <img
+                                            src="/assets/images/digitalizacao-de-documentos.jpg"
+                                            alt="Digitalização de documentos no sistema ou envio de link para o cliente"
+                                            width="1000"
+                                            height="519"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
                                     </picture>
                                 </div>
                             </div>
 
                             <!-- Controles e Indicadores de Transição Automática -->
-                            <div class="tab-carousel-controls" role="tablist" aria-label="Alternar imagens">
-                                <button type="button" class="tab-carousel-pill active" data-slide-target="0" role="tab" aria-selected="true" aria-label="Ver imagem de Ordem de Serviço">
+                            <div
+                                class="tab-carousel-controls"
+                                role="tablist"
+                                aria-label="Alternar imagens"
+                            >
+                                <button
+                                    type="button"
+                                    class="tab-carousel-pill active"
+                                    data-slide-target="0"
+                                    role="tab"
+                                    aria-selected="true"
+                                    aria-label="Ver imagem de Ordem de Serviço"
+                                >
                                     <i class="fa-solid fa-file-invoice"></i>
                                     <span>Ordem de Serviço</span>
                                 </button>
-                                <button type="button" class="tab-carousel-pill" data-slide-target="1" role="tab" aria-selected="false" aria-label="Ver imagem de Digitalização de Documentos">
+                                <button
+                                    type="button"
+                                    class="tab-carousel-pill"
+                                    data-slide-target="1"
+                                    role="tab"
+                                    aria-selected="false"
+                                    aria-label="Ver imagem de Digitalização de Documentos"
+                                >
                                     <i class="fa-solid fa-camera"></i>
                                     <span>Digitalização de Documentos</span>
                                 </button>
@@ -172,21 +426,74 @@ import Button from '../components/Button.astro';
                     <!-- Tab 3: Gerador de Documentos -->
                     <div class="tab-panel" id="tab-gerador-documentos">
                         <div class="tab-text-side">
-                            <h3>📑 Requerimentos, Minutas & Procurações em PDF</h3>
+                            <h3>
+                                📑 Checklists, Minutas, Requerimentos &
+                                Procurações em PDF
+                            </h3>
                             <p>
-                                Crie <strong>requerimentos para cartórios de registro de imóveis, procurações e declarações em PDF</strong> em segundos, aproveitando automaticamente os dados já cadastrados das partes e do imóvel. Ganhe agilidade e <strong>imprima ou anexe direto à Ordem de Serviço (OS)</strong> sem retrabalho.
+                                Crie{" "}
+                                <strong>
+                                    checklists de documentação imobiliária para
+                                    compra e venda, requerimentos para cartórios
+                                    de registro de imóveis, procurações e
+                                    declarações em PDF
+                                </strong>{" "}
+                                em segundos, aproveitando automaticamente os
+                                dados já cadastrados das partes e do imóvel.
+                                Ganhe agilidade e{" "}
+                                <strong>
+                                    imprima ou anexe direto à Ordem de Serviço
+                                    (OS)
+                                </strong>{" "}
+                                sem retrabalho.
                             </p>
                             <ul class="tab-topics-list">
-                                <li><i class="fa-solid fa-circle-check"></i> Preenchimento automático com dados de compradores, vendedores e matrículas imobiliárias</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Modelos de requerimentos para cartórios de registro de imóveis, declarações de residência e procurações</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Impressão rápida ou anexo direto à Ordem de Serviço (OS) com exportação em PDF</li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Preenchimento automático com dados de
+                                    compradores, vendedores e matrículas
+                                    imobiliárias
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Checklists inteligentes para compra e venda
+                                    de imóvel, financiamento bancário e
+                                    usucapião
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Modelos de requerimentos para cartórios de
+                                    registro de imóveis (RGI), declarações de
+                                    residência e procurações
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Impressão rápida ou anexo direto à Ordem de
+                                    Serviço (OS) com exportação em PDF
+                                </li>
                             </ul>
-                            <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">Testar 15 dias grátis</Button>
+                            <Button
+                                href="https://app.documentalista.com.br/register?type=p"
+                                target="_blank"
+                                variant="primary"
+                            >
+                                Testar 15 dias grátis
+                            </Button>
                         </div>
                         <div class="tab-visual-side">
                             <picture>
-                                <source srcset="/assets/images/gerador-de-pdf.webp" type="image/webp">
-                                <img src="/assets/images/gerador-de-pdf.jpg" alt="Mapeamento e criação de requerimentos e procurações em PDF no software Documentalista" width="800" height="460" loading="lazy" decoding="async">
+                                <source
+                                    srcset="/assets/images/gerador-de-pdf.webp"
+                                    type="image/webp"
+                                />
+                                <img
+                                    src="/assets/images/gerador-de-pdf.jpg"
+                                    alt="Mapeamento e criação de requerimentos e procurações em PDF no software Documentalista"
+                                    width="800"
+                                    height="460"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </picture>
                         </div>
                     </div>
@@ -194,21 +501,69 @@ import Button from '../components/Button.astro';
                     <!-- Tab 4: Documentos & Recibos -->
                     <div class="tab-panel" id="tab-documentos">
                         <div class="tab-text-side">
-                            <h3>📄 Pastas Digitais, Protocolos & Recibos</h3>
+                            <h3>
+                                📄 Pastas Digitais, Protocolos & Envio de
+                                Documentos
+                            </h3>
                             <p>
-                                Emita recibos de entrada e devolução de documentos originais (escrituras, certidões, contratos) com total agilidade. Proporcione <strong>segurança jurídica e transparência para clientes e cartórios</strong>, protegendo seu escritório contra qualquer tipo de extravio.
+                                Plataforma completa para{" "}
+                                <strong>
+                                    organização de documentos de compra e venda
+                                    de imóvel e envio de documentos para
+                                    financiamento
+                                </strong>
+                                . Emita recibos de entrada e devolução de
+                                documentos originais (escrituras, certidões,
+                                contratos habitacionais) com total agilidade e
+                                segurança jurídica.
                             </p>
                             <ul class="tab-topics-list">
-                                <li><i class="fa-solid fa-circle-check"></i> Recibos e protocolos automáticos de entrada de documentos e certidões</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Protocolo de devolução assinado e organizado para entrega de vias originais</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Pasta digital do processo com rastreabilidade total e conformidade com a LGPD</li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Recibos e protocolos automáticos de entrada
+                                    de documentos, certidões negativas e
+                                    contratos
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Protocolo de devolução assinado e organizado
+                                    para entrega de vias originais
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Link seguro para o cliente enviar fotos e
+                                    PDFs pelo celular direto para a pasta do
+                                    processo
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Pasta digital do processo com
+                                    rastreabilidade total e conformidade com a
+                                    LGPD
+                                </li>
                             </ul>
-                            <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">Testar 15 dias grátis</Button>
+                            <Button
+                                href="https://app.documentalista.com.br/register?type=p"
+                                target="_blank"
+                                variant="primary"
+                            >
+                                Testar 15 dias grátis
+                            </Button>
                         </div>
                         <div class="tab-visual-side">
                             <picture>
-                                <source srcset="/assets/images/documentos.webp" type="image/webp">
-                                <img src="/assets/images/documentos.png" alt="Emissão de recibos e protocolos de documentos imobiliários" width="800" height="453" loading="lazy" decoding="async">
+                                <source
+                                    srcset="/assets/images/documentos.webp"
+                                    type="image/webp"
+                                />
+                                <img
+                                    src="/assets/images/documentos.png"
+                                    alt="Emissão de recibos e protocolos de documentos imobiliários"
+                                    width="800"
+                                    height="453"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </picture>
                         </div>
                     </div>
@@ -216,21 +571,60 @@ import Button from '../components/Button.astro';
                     <!-- Tab 5: Financeiro -->
                     <div class="tab-panel" id="tab-financeiro">
                         <div class="tab-text-side">
-                            <h3>💰 Controle Financeiro de Honorários & Custas</h3>
+                            <h3>
+                                💰 Controle Financeiro de Honorários & Custas
+                            </h3>
                             <p>
-                                Mantenha o caixa do seu escritório sempre equilibrado. Separe com total clareza <strong>seus honorários, adiantamentos, repasses de custas cartorárias (emolumentos) e taxas municipais</strong> com precisão e facilidade.
+                                Mantenha o caixa do seu escritório sempre
+                                equilibrado. Separe com total clareza{" "}
+                                <strong>
+                                    seus honorários, adiantamentos, repasses de
+                                    custas cartorárias (emolumentos) e taxas
+                                    municipais
+                                </strong>{" "}
+                                com precisão e facilidade.
                             </p>
                             <ul class="tab-topics-list">
-                                <li><i class="fa-solid fa-circle-check"></i> Lançamentos rápidos de honorários de despachante, receitas e despesas operacionais</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Controle rigoroso de adiantamentos para cartório e reembolso de taxas (ITBI, certidões)</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Prestação de contas clara para clientes e fechamento de caixa descomplicado</li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Lançamentos rápidos de honorários de
+                                    despachante, receitas e despesas
+                                    operacionais
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Controle rigoroso de adiantamentos para
+                                    cartório e reembolso de taxas (ITBI,
+                                    certidões)
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Prestação de contas clara para clientes e
+                                    fechamento de caixa descomplicado
+                                </li>
                             </ul>
-                            <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">Testar 15 dias grátis</Button>
+                            <Button
+                                href="https://app.documentalista.com.br/register?type=p"
+                                target="_blank"
+                                variant="primary"
+                            >
+                                Testar 15 dias grátis
+                            </Button>
                         </div>
                         <div class="tab-visual-side">
                             <picture>
-                                <source srcset="/assets/images/controle-financeiro.webp" type="image/webp">
-                                <img src="/assets/images/controle-financeiro.png" alt="Controle financeiro e fluxo de caixa para despachante imobiliário" width="800" height="458" loading="lazy" decoding="async">
+                                <source
+                                    srcset="/assets/images/controle-financeiro.webp"
+                                    type="image/webp"
+                                />
+                                <img
+                                    src="/assets/images/controle-financeiro.png"
+                                    alt="Controle financeiro e fluxo de caixa para despachante imobiliário"
+                                    width="800"
+                                    height="458"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </picture>
                         </div>
                     </div>
@@ -238,21 +632,58 @@ import Button from '../components/Button.astro';
                     <!-- Tab 6: Relatórios -->
                     <div class="tab-panel" id="tab-relatorios">
                         <div class="tab-text-side">
-                            <h3>📊 Relatórios Gerenciais & Produtividade a 1 Clique</h3>
+                            <h3>
+                                📊 Relatórios Gerenciais & Produtividade a 1
+                                Clique
+                            </h3>
                             <p>
-                                Tome decisões estratégicas baseadas em dados reais. Exporte relatórios em <strong>PDF e planilhas de Excel</strong> de processos em andamento, certidões a vencer, prazos em cartório e faturamento geral.
+                                Tome decisões estratégicas baseadas em dados
+                                reais. Exporte relatórios em{" "}
+                                <strong>PDF e planilhas de Excel</strong> de
+                                processos em andamento, certidões a vencer,
+                                prazos em cartório e faturamento geral.
                             </p>
                             <ul class="tab-topics-list">
-                                <li><i class="fa-solid fa-circle-check"></i> Relatórios em PDF e planilhas exportáveis de processos, clientes e faturamento a um clique</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Filtros avançados por cartório, tipo de processo (escritura, regularização, financiamento) e status</li>
-                                <li><i class="fa-solid fa-circle-check"></i> Visão panorâmica dos prazos de atendimento e desempenho do seu escritório</li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Relatórios em PDF e planilhas exportáveis de
+                                    processos, clientes e faturamento a um
+                                    clique
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Filtros avançados por cartório, tipo de
+                                    processo (escritura, regularização,
+                                    financiamento) e status
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>{" "}
+                                    Visão panorâmica dos prazos de atendimento e
+                                    desempenho do seu escritório
+                                </li>
                             </ul>
-                            <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">Testar 15 dias grátis</Button>
+                            <Button
+                                href="https://app.documentalista.com.br/register?type=p"
+                                target="_blank"
+                                variant="primary"
+                            >
+                                Testar 15 dias grátis
+                            </Button>
                         </div>
                         <div class="tab-visual-side">
                             <picture>
-                                <source srcset="/assets/images/relatorios.webp" type="image/webp">
-                                <img src="/assets/images/relatorios.png" alt="Relatórios gerenciais e estatísticas para despachante imobiliário" width="800" height="458" loading="lazy" decoding="async">
+                                <source
+                                    srcset="/assets/images/relatorios.webp"
+                                    type="image/webp"
+                                />
+                                <img
+                                    src="/assets/images/relatorios.png"
+                                    alt="Relatórios gerenciais e estatísticas para despachante imobiliário"
+                                    width="800"
+                                    height="458"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                             </picture>
                         </div>
                     </div>
@@ -265,64 +696,374 @@ import Button from '../components/Button.astro';
             <div class="container">
                 <div class="consultas-banner-card scroll-anim">
                     <div class="consultas-header">
-                        <span class="consultas-badge"><i class="fa-solid fa-building-circle-check"></i> DILIGÊNCIAS & PROCESSOS IMOBILIÁRIOS</span>
-                        <h2>Gestão de Certidões, Cartórios e Regularização com Agilidade</h2>
-                        <p>Centralize os trâmites do seu escritório de documentação imobiliária em um único lugar:</p>
+                        <span class="consultas-badge">
+                            <i class="fa-solid fa-building-circle-check"></i>{" "}
+                            DILIGÊNCIAS & PROCESSOS IMOBILIÁRIOS
+                        </span>
+                        <h2>
+                            Gestão de Certidões, Cartórios e Regularização com
+                            Agilidade
+                        </h2>
+                        <p>
+                            Centralize os trâmites do seu escritório de
+                            documentação imobiliária em um único lugar:
+                        </p>
                     </div>
 
                     <div class="consultas-grid">
                         <div class="consulta-item">
-                            <div class="consulta-icon"><i class="fa-solid fa-file-contract"></i></div>
+                            <div class="consulta-icon">
+                                <i class="fa-solid fa-file-contract"></i>
+                            </div>
                             <div class="consulta-info">
                                 <h3>Escrituras & Contratos</h3>
-                                <span>Minutas, conferência de documentos e trâmites em tabelionatos de notas</span>
+                                <span>
+                                    Minutas, conferência de documentos e
+                                    trâmites em tabelionatos de notas
+                                </span>
                             </div>
                         </div>
 
                         <div class="consulta-item">
-                            <div class="consulta-icon"><i class="fa-solid fa-file-signature"></i></div>
+                            <div class="consulta-icon">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
                             <div class="consulta-info">
                                 <h3>Registro de Imóveis (RGI)</h3>
-                                <span>Controle de prenotações, cumprimento de exigências e averbações</span>
+                                <span>
+                                    Controle de prenotações, cumprimento de
+                                    exigências e averbações
+                                </span>
                             </div>
                         </div>
 
                         <div class="consulta-item">
-                            <div class="consulta-icon"><i class="fa-solid fa-receipt"></i></div>
+                            <div class="consulta-icon">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
                             <div class="consulta-info">
                                 <h3>Guias de ITBI & IPTU</h3>
-                                <span>Acompanhamento de guias de transmissão, avaliações e certidões de quitação</span>
+                                <span>
+                                    Acompanhamento de guias de transmissão,
+                                    avaliações e certidões de quitação
+                                </span>
                             </div>
                         </div>
 
                         <div class="consulta-item">
-                            <div class="consulta-icon"><i class="fa-solid fa-building-shield"></i></div>
+                            <div class="consulta-icon">
+                                <i class="fa-solid fa-building-shield"></i>
+                            </div>
                             <div class="consulta-info">
                                 <h3>Regularização & Averbações</h3>
-                                <span>Habite-se, desmembramento, unificação, averbação de obras e estado civil</span>
+                                <span>
+                                    Habite-se, desmembramento, unificação,
+                                    averbação de obras e estado civil
+                                </span>
                             </div>
                         </div>
 
                         <div class="consulta-item">
-                            <div class="consulta-icon"><i class="fa-solid fa-file-circle-check"></i></div>
+                            <div class="consulta-icon">
+                                <i class="fa-solid fa-file-circle-check"></i>
+                            </div>
                             <div class="consulta-info">
                                 <h3>Dossiê de Certidões & Due Diligence</h3>
-                                <span>Matrículas, ônus reais, ações reipersecutórias e CNDs fiscais, cíveis e trabalhistas</span>
+                                <span>
+                                    Matrículas, ônus reais, ações
+                                    reipersecutórias e CNDs fiscais, cíveis e
+                                    trabalhistas
+                                </span>
                             </div>
                         </div>
 
                         <div class="consulta-item">
-                            <div class="consulta-icon"><i class="fa-solid fa-landmark"></i></div>
+                            <div class="consulta-icon">
+                                <i class="fa-solid fa-landmark"></i>
+                            </div>
                             <div class="consulta-info">
                                 <h3>Financiamento Habitacional</h3>
-                                <span>Organização de documentação de clientes para aprovação bancária e FGTS</span>
+                                <span>
+                                    Organização de documentação de clientes para
+                                    aprovação bancária e FGTS
+                                </span>
                             </div>
                         </div>
                     </div>
 
                     <div class="consultas-cta">
-                        <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">
+                        <Button
+                            href="https://app.documentalista.com.br/register?type=p"
+                            target="_blank"
+                            variant="primary"
+                        >
                             Testar 15 dias grátis
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nichos Especializados & Alta Conversão -->
+        <section id="nichos" class="nichos-section">
+            <div class="container">
+                <div class="nichos-header scroll-anim">
+                    <span class="nichos-badge">
+                        <i class="fa-solid fa-shapes"></i> ESPECIALIDADES DO
+                        MERCADO IMOBILIÁRIO
+                    </span>
+                    <h2>Soluções Especializadas para o seu Nicho de Atuação</h2>
+                    <p class="subheadline">
+                        Esteira de crédito, regularização fundiária (REURB),
+                        certidões e gestão de pós-venda integrados em uma
+                        plataforma moderna e intuitiva.
+                    </p>
+                </div>
+
+                <div class="nichos-grid">
+                    <!-- Nicho 1: Esteira de Crédito & Coban -->
+                    <div class="nicho-card scroll-anim">
+                        <div class="nicho-icon-wrapper">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <h3>
+                            Esteira de Crédito Imobiliário & Correspondente
+                            Bancário
+                        </h3>
+                        <p>
+                            Software completo para{" "}
+                            <strong>
+                                controle de processos de financiamento
+                                imobiliário
+                            </strong>{" "}
+                            e gestão de contratos habitacionais. Ideal para{" "}
+                            <strong>
+                                Correspondente Bancário (Coban / Caixa Aqui)
+                            </strong>{" "}
+                            e despachantes que gerenciam desde a simulação até a
+                            emissão e registro do contrato.
+                        </p>
+                        <div class="nicho-tags">
+                            <span class="nicho-tag">Esteira de Crédito</span>
+                            <span class="nicho-tag">Coban / Caixa Aqui</span>
+                            <span class="nicho-tag">
+                                Financiamento Habitacional
+                            </span>
+                            <span class="nicho-tag">Envio de Documentos</span>
+                        </div>
+                    </div>
+
+                    <!-- Nicho 2: Regularização Fundiária & REURB -->
+                    <div
+                        class="nicho-card scroll-anim"
+                        style="transition-delay: 0.1s;"
+                    >
+                        <div class="nicho-icon-wrapper">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <h3>
+                            Regularização Fundiária, Urbana (REURB) & Usucapião
+                        </h3>
+                        <p>
+                            Sistema dedicado para{" "}
+                            <strong>
+                                regularização de imóveis urbanos e rurais
+                            </strong>
+                            , gestão de <strong>REURB</strong> e processos de{" "}
+                            <strong>usucapião extrajudicial</strong>. Monitore
+                            memoriais descritivos, controle de averbações de
+                            habite-se, desdobros e certidões de confrontantes.
+                        </p>
+                        <div class="nicho-tags">
+                            <span class="nicho-tag">Gestão de REURB</span>
+                            <span class="nicho-tag">
+                                Usucapião Extrajudicial
+                            </span>
+                            <span class="nicho-tag">Averbação e Habite-se</span>
+                            <span class="nicho-tag">Processos Cartorários</span>
+                        </div>
+                    </div>
+
+                    <!-- Nicho 3: Automação de Certidões & Matrículas -->
+                    <div
+                        class="nicho-card scroll-anim"
+                        style="transition-delay: 0.2s;"
+                    >
+                        <div class="nicho-icon-wrapper">
+                            <i class="fa-solid fa-file-shield"></i>
+                        </div>
+                        <h3>
+                            Automação de Certidões, Matrículas & Diligências
+                        </h3>
+                        <p>
+                            Controle total para{" "}
+                            <strong>
+                                emissão e acompanhamento de certidões
+                                imobiliárias
+                            </strong>
+                            , consulta de matrícula de imóvel online e
+                            acompanhamento de{" "}
+                            <strong>certidões negativas (CNDs)</strong>.
+                            Monitore datas de validade e evite a perda de prazos
+                            de prenotação em cartório.
+                        </p>
+                        <div class="nicho-tags">
+                            <span class="nicho-tag">Controle de CNDs</span>
+                            <span class="nicho-tag">Matrícula Atualizada</span>
+                            <span class="nicho-tag">Prazos de Validade</span>
+                            <span class="nicho-tag">Notas de Exigência</span>
+                        </div>
+                    </div>
+
+                    <!-- Nicho 4: Pós-Venda & Escrituras -->
+                    <div
+                        class="nicho-card scroll-anim"
+                        style="transition-delay: 0.3s;"
+                    >
+                        <div class="nicho-icon-wrapper">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3>Gestão de Pós-Venda Imobiliário & Escrituras</h3>
+                        <p>
+                            Feito para{" "}
+                            <strong>
+                                imobiliárias que contam com setor interno de
+                                documentação
+                            </strong>{" "}
+                            e despachantes parceiros. Organize o{" "}
+                            <strong>
+                                checklist de documentação para compra e venda de
+                                imóvel
+                            </strong>
+                            , minutas de escrituras públicas, emissão de guias
+                            de ITBI e registro no RGI.
+                        </p>
+                        <div class="nicho-tags">
+                            <span class="nicho-tag">Pós-Venda Imobiliário</span>
+                            <span class="nicho-tag">
+                                Checklist Compra e Venda
+                            </span>
+                            <span class="nicho-tag">Escrituras e RGI</span>
+                            <span class="nicho-tag">Guias de ITBI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner Topo de Funil: Planilhas vs Documentalista -->
+                <div class="planilhas-box scroll-anim">
+                    <div class="planilhas-header">
+                        <span
+                            class="nichos-badge"
+                            style="background: rgba(255, 255, 255, 0.15); color: #7fe3d6;"
+                        >
+                            <i class="fa-solid fa-table"></i> DIGA ADEUS ÀS
+                            PLANILHAS
+                        </span>
+                        <h3>
+                            Ainda usa planilhas para controlar processos e
+                            certidões?
+                        </h3>
+                        <p>
+                            Quem gerencia documentação imobiliária sabe o risco
+                            de depender de uma planilha no Excel: prazos de
+                            validade de certidões perdidos, arquivos espalhados
+                            no WhatsApp e notas de exigência cartorárias
+                            esquecidas.
+                        </p>
+                    </div>
+
+                    <div class="planilhas-comparison-grid">
+                        <div class="comparison-col">
+                            <div
+                                class="comparison-title"
+                                style="color: #fca5a5;"
+                            >
+                                <i class="fa-solid fa-circle-xmark"></i>{" "}
+                                Planilhas Manuais (Excel / Sheets)
+                            </div>
+                            <ul class="comparison-list">
+                                <li>
+                                    <i class="fa-solid fa-xmark"></i> Risco alto
+                                    de perder prazos de certidões negativas e
+                                    prenotações
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-xmark"></i> Documentos
+                                    e comprovantes espalhados em pastas e
+                                    conversas
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-xmark"></i>{" "}
+                                    Dificuldade para o cliente enviar fotos e
+                                    arquivos com qualidade
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-xmark"></i> Sem backup
+                                    automático em nuvem e vulnerável a perdas de
+                                    arquivos
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-xmark"></i> Falta de
+                                    histórico claro de clientes, imóveis e
+                                    cartórios
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="comparison-col highlight">
+                            <div
+                                class="comparison-title"
+                                style="color: #6ee7b7;"
+                            >
+                                <i class="fa-solid fa-circle-check"></i>{" "}
+                                Plataforma Online Documentalista
+                            </div>
+                            <ul class="comparison-list">
+                                <li>
+                                    <i class="fa-solid fa-check"></i>{" "}
+                                    Monitoramento automático de prazos de
+                                    validade de certidões
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Esteira
+                                    visual de processos: do financiamento ao
+                                    registro no RGI
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Link
+                                    seguro para o cliente digitalizar e enviar
+                                    documentos pelo celular
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Backup
+                                    diário em nuvem de alta segurança e
+                                    conformidade com a LGPD
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Relatórios
+                                    em 1 clique em PDF e Excel para clientes e
+                                    imobiliárias
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="planilhas-footer-cta">
+                        <Button
+                            href="https://app.documentalista.com.br/register?type=p"
+                            target="_blank"
+                            variant="primary"
+                        >
+                            Testar 15 dias grátis{" "}
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </Button>
+                        <Button
+                            href="https://wa.me/5547991278324"
+                            target="_blank"
+                            variant="outline"
+                            style="border-color: rgba(255, 255, 255, 0.4); color: #ffffff;"
+                        >
+                            Conversar com especialista no WhatsApp
                         </Button>
                     </div>
                 </div>
@@ -331,51 +1072,140 @@ import Button from '../components/Button.astro';
 
         <!-- Testimonials Section -->
         <section id="depoimentos" class="testimonials-section">
-
             <!-- Infinite Marquee -->
             <div class="marquee-container">
                 <!-- Track 1 -->
                 <div class="marquee-track">
                     <!-- Original Set -->
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-1.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">O Documentalista organizou todas as pastas de escrituras e registros de imóveis do nosso escritório!</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-1.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            O Documentalista organizou todas as pastas de
+                            escrituras e registros de imóveis do nosso
+                            escritório!
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-2.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Nunca mais perdemos prazo de prenotação ou validade de certidão no cartório.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-2.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Nunca mais perdemos prazo de prenotação ou validade
+                            de certidão no cartório.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-3.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Consigo gerenciar todas as Ordens de Serviço e acompanhar os processos em tempo real.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-3.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Consigo gerenciar todas as Ordens de Serviço e
+                            acompanhar os processos em tempo real.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-4.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">A digitalização de documentos e envio de link pelo WhatsApp facilitou muito a coleta de RG e certidões!</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-4.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            A digitalização de documentos e envio de link pelo
+                            WhatsApp facilitou muito a coleta de RG e certidões!
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <!-- Duplicated Set for Seamless Loop -->
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-1.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">O Documentalista organizou todas as pastas de escrituras e registros de imóveis do nosso escritório!</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-1.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            O Documentalista organizou todas as pastas de
+                            escrituras e registros de imóveis do nosso
+                            escritório!
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-2.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Nunca mais perdemos prazo de prenotação ou validade de certidão no cartório.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-2.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Nunca mais perdemos prazo de prenotação ou validade
+                            de certidão no cartório.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-3.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Consigo gerenciar todas as Ordens de Serviço e acompanhar os processos em tempo real.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-3.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Consigo gerenciar todas as Ordens de Serviço e
+                            acompanhar os processos em tempo real.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-4.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">A digitalização de documentos e envio de link pelo WhatsApp facilitou muito a coleta de RG e certidões!</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-4.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            A digitalização de documentos e envio de link pelo
+                            WhatsApp facilitou muito a coleta de RG e certidões!
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                 </div>
@@ -384,44 +1214,132 @@ import Button from '../components/Button.astro';
                 <div class="marquee-track reverse">
                     <!-- Original Set -->
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-5.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Super intuitivo para cadastrar matrículas, partes envolvidas e acompanhar o ITBI.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-5.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Super intuitivo para cadastrar matrículas, partes
+                            envolvidas e acompanhar o ITBI.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-6.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">O sistema de ordens de serviço, protocolos e recibos é impecável.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-6.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            O sistema de ordens de serviço, protocolos e recibos
+                            é impecável.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-7.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Ideal para despachantes que atendem imobiliárias, corretores e correspondentes bancários.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-7.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Ideal para despachantes que atendem imobiliárias,
+                            corretores e correspondentes bancários.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-8.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Controle de honorários e repasse de custas cartorárias com total clareza no financeiro.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-8.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Controle de honorários e repasse de custas
+                            cartorárias com total clareza no financeiro.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <!-- Duplicated Set for Seamless Loop -->
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-5.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Super intuitivo para cadastrar matrículas, partes envolvidas e acompanhar o ITBI.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-5.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Super intuitivo para cadastrar matrículas, partes
+                            envolvidas e acompanhar o ITBI.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-6.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">O sistema de ordens de serviço, protocolos e recibos é impecável.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-6.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            O sistema de ordens de serviço, protocolos e recibos
+                            é impecável.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-7.webp" class="testimonial-avatar" alt="Despachante Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Ideal para despachantes que atendem imobiliárias, corretores e correspondentes bancários.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-7.webp"
+                            class="testimonial-avatar"
+                            alt="Despachante Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Ideal para despachantes que atendem imobiliárias,
+                            corretores e correspondentes bancários.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                     <div class="testimonial-pill">
-                        <img src="/assets/images/depoimentos/homem-8.webp" class="testimonial-avatar" alt="Documentalista Imobiliário" width="40" height="40" loading="lazy" decoding="async">
-                        <span class="testimonial-text">Controle de honorários e repasse de custas cartorárias com total clareza no financeiro.</span>
+                        <img
+                            src="/assets/images/depoimentos/homem-8.webp"
+                            class="testimonial-avatar"
+                            alt="Documentalista Imobiliário"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <span class="testimonial-text">
+                            Controle de honorários e repasse de custas
+                            cartorárias com total clareza no financeiro.
+                        </span>
                         <i class="fa-solid fa-quote-right testimonial-quote"></i>
                     </div>
                 </div>
@@ -430,80 +1348,215 @@ import Button from '../components/Button.astro';
             <div class="container">
                 <div class="testimonials-header scroll-anim">
                     <h2>Quem usa, recomenda</h2>
-                    <p>Clientes reais que transformaram a gestão do seu escritório com o Documentalista.</p>
+                    <p>
+                        Clientes reais que transformaram a gestão do seu
+                        escritório com o Documentalista.
+                    </p>
                 </div>
 
                 <div class="ratings-grid">
                     <!-- Google -->
                     <div class="rating-card scroll-anim">
                         <div class="rating-logo">
-                            <i class="fa-brands fa-google" style="color: #4285F4"></i> Google
+                            <i
+                                class="fa-brands fa-google"
+                                style="color: #4285F4"
+                            ></i>{" "}
+                            Google
                         </div>
-                        <div class="rating-score">5<span>/5</span></div>
+                        <div class="rating-score">
+                            5<span>/5</span>
+                        </div>
                         <div class="rating-stars">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                         </div>
-                        <p class="rating-desc">Avaliação excelente dos clientes</p>
+                        <p class="rating-desc">
+                            Avaliação excelente dos clientes
+                        </p>
                     </div>
 
                     <!-- ReclameAQUI -->
-                    <div class="rating-card scroll-anim" style="transition-delay: 0.1s;">
+                    <div
+                        class="rating-card scroll-anim"
+                        style="transition-delay: 0.1s;"
+                    >
                         <div class="rating-logo">
-                            <span style="color: #4CAF50; font-weight: 800;">Reclame</span><span
-                                style="color: #2196F3; font-weight: 800; margin-left: -2px;">AQUI</span>
+                            <span style="color: #4CAF50; font-weight: 800;">
+                                Reclame
+                            </span>
+                            <span style="color: #2196F3; font-weight: 800; margin-left: -2px;">
+                                AQUI
+                            </span>
                         </div>
-                        <div class="rating-score" style="font-size: 2.2rem; margin-top: 0.3rem; margin-bottom: 0.8rem;">
-                            100%</div>
-                        <p class="rating-desc" style="margin-top: auto;">Satisfação e reputação positiva</p>
+                        <div
+                            class="rating-score"
+                            style="font-size: 2.2rem; margin-top: 0.3rem; margin-bottom: 0.8rem;"
+                        >
+                            100%
+                        </div>
+                        <p class="rating-desc" style="margin-top: auto;">
+                            Satisfação e reputação positiva
+                        </p>
                     </div>
 
                     <!-- Apps -->
-                    <div class="rating-card scroll-anim" style="transition-delay: 0.2s;">
+                    <div
+                        class="rating-card scroll-anim"
+                        style="transition-delay: 0.2s;"
+                    >
                         <div class="rating-logo" style="gap: 1rem;">
-                            <i class="fa-solid fa-laptop" style="color: #1E668F"></i>
-                            <i class="fa-solid fa-mobile-screen" style="color: #1E668F"></i>
+                            <i
+                                class="fa-solid fa-laptop"
+                                style="color: #1E668F"
+                            ></i>
+                            <i
+                                class="fa-solid fa-mobile-screen"
+                                style="color: #1E668F"
+                            ></i>
                         </div>
-                        <div class="rating-score">100%<span> online</span></div>
+                        <div class="rating-score">
+                            100%<span> online</span>
+                        </div>
                         <div class="rating-stars">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                         </div>
-                        <p class="rating-desc">Acesso em qualquer dispositivo</p>
+                        <p class="rating-desc">
+                            Acesso em qualquer dispositivo
+                        </p>
                     </div>
 
                     <!-- Geral -->
-                    <div class="rating-card scroll-anim" style="transition-delay: 0.3s;">
+                    <div
+                        class="rating-card scroll-anim"
+                        style="transition-delay: 0.3s;"
+                    >
                         <div class="rating-logo" style="gap: 0.3rem;">
-                            <i class="fa-solid fa-face-smile" style="color: #FF5A5F"></i>
-                            <i class="fa-solid fa-face-smile" style="color: #FFB400"></i>
-                            <i class="fa-solid fa-face-smile" style="color: #00A699"></i>
+                            <i
+                                class="fa-solid fa-face-smile"
+                                style="color: #FF5A5F"
+                            ></i>
+                            <i
+                                class="fa-solid fa-face-smile"
+                                style="color: #FFB400"
+                            ></i>
+                            <i
+                                class="fa-solid fa-face-smile"
+                                style="color: #00A699"
+                            ></i>
                         </div>
-                        <div class="rating-score">9,8<span>/10</span></div>
+                        <div class="rating-score">
+                            9,8<span>/10</span>
+                        </div>
                         <div class="rating-stars">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                         </div>
-                        <p class="rating-desc">Grau de satisfação dos usuários</p>
+                        <p class="rating-desc">
+                            Grau de satisfação dos usuários
+                        </p>
                     </div>
                 </div>
 
-                <div class="loved-by scroll-anim" style="transition-delay: 0.4s;">
-                    <div class="loved-text">Utilizado por despachantes e documentalistas imobiliários de todo o Brasil 💙</div>
+                <div
+                    class="loved-by scroll-anim"
+                    style="transition-delay: 0.4s;"
+                >
+                    <div class="loved-text">
+                        Utilizado por despachantes e documentalistas
+                        imobiliários de todo o Brasil 💙
+                    </div>
                     <div class="avatar-group">
-                        <img src="/assets/images/depoimentos/user-1.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-2.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-3.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-4.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-5.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-6.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-7.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-8.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-9.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
-                        <img src="/assets/images/depoimentos/user-10.webp" alt="Despachante parceiro" width="40" height="40" loading="lazy" decoding="async">
+                        <img
+                            src="/assets/images/depoimentos/user-1.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-2.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-3.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-4.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-5.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-6.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-7.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-8.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-9.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <img
+                            src="/assets/images/depoimentos/user-10.webp"
+                            alt="Despachante parceiro"
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                        />
                     </div>
                 </div>
             </div>
@@ -512,14 +1565,35 @@ import Button from '../components/Button.astro';
         <!-- App Section -->
         <section id="aplicativo" class="app-section">
             <div class="container">
-
                 <div class="app-header scroll-anim">
-                    <span class="feature-badge"><i class="fa-solid fa-laptop-file"></i> SISTEMA PARA DESPACHANTE IMOBILIÁRIO</span>
-                    <h2>Acesse seus processos imobiliários de qualquer lugar</h2>
-                    <p>Um conjunto de recursos essenciais para a rotina de despachantes e documentalistas imobiliários. Acompanhe processos, certidões e clientes na rua, no cartório ou no escritório.</p>
+                    <span class="feature-badge">
+                        <i class="fa-solid fa-laptop-file"></i> SISTEMA PARA
+                        DESPACHANTE IMOBILIÁRIO
+                    </span>
+                    <h2>
+                        Acesse seus processos imobiliários de qualquer lugar
+                    </h2>
+                    <p>
+                        Um conjunto de recursos essenciais para a rotina de
+                        despachantes e documentalistas imobiliários. Acompanhe
+                        processos, certidões e clientes na rua, no cartório ou
+                        no escritório.
+                    </p>
                     <div class="hero-ctas justify-center mt-4">
-                        <Button href="https://wa.me/5547991278324" target="_blank" variant="outline">Conversar com especialista</Button>
-                        <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary">Testar 15 dias grátis</Button>
+                        <Button
+                            href="https://wa.me/5547991278324"
+                            target="_blank"
+                            variant="outline"
+                        >
+                            Conversar com especialista
+                        </Button>
+                        <Button
+                            href="https://app.documentalista.com.br/register?type=p"
+                            target="_blank"
+                            variant="primary"
+                        >
+                            Testar 15 dias grátis
+                        </Button>
                     </div>
                 </div>
 
@@ -527,31 +1601,57 @@ import Button from '../components/Button.astro';
                     <!-- Left Info Card -->
                     <div class="app-info-card left scroll-anim-left">
                         <div class="app-card-header">
-                            <div class="app-card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div class="app-card-icon">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
                             <h3>Planeje suas diligências e prazos</h3>
                         </div>
-                        <p>Navegue facilmente pelas suas ordens de serviço, saiba quais certidões precisam ser retiradas e acompanhe as exigências de cartório em tempo real.</p>
+                        <p>
+                            Navegue facilmente pelas suas ordens de serviço,
+                            saiba quais certidões precisam ser retiradas e
+                            acompanhe as exigências de cartório em tempo real.
+                        </p>
                     </div>
 
                     <!-- Phone Mockup Graphic -->
                     <div class="phone-mockup-wrapper scroll-anim">
                         <picture>
-                            <source media="(max-width: 768px)" srcset="/assets/images/mobile-documentalista-mobile.webp" type="image/webp">
-                            <source srcset="/assets/images/mobile-documentalista.webp" type="image/webp">
-                            <img src="/assets/images/mobile-documentalista.png" alt="Sistema Documentalista Imobiliário em Dispositivo Móvel" class="mobile-mockup-img" width="600" height="642" loading="lazy" decoding="async">
+                            <source
+                                media="(max-width: 768px)"
+                                srcset="/assets/images/mobile-documentalista-mobile.webp"
+                                type="image/webp"
+                            />
+                            <source
+                                srcset="/assets/images/mobile-documentalista.webp"
+                                type="image/webp"
+                            />
+                            <img
+                                src="/assets/images/mobile-documentalista.png"
+                                alt="Sistema Documentalista Imobiliário em Dispositivo Móvel"
+                                class="mobile-mockup-img"
+                                width="600"
+                                height="642"
+                                loading="lazy"
+                                decoding="async"
+                            />
                         </picture>
                     </div>
 
                     <!-- Right Info Card -->
                     <div class="app-info-card right scroll-anim-right">
                         <div class="app-card-header">
-                            <div class="app-card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                            <div class="app-card-icon">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
                             <h3>Matrículas e partes na palma da mão</h3>
                         </div>
-                        <p>Acesse o cadastro de clientes, dados de imóveis e emita recibos de documentos originais direto do seu computador ou dispositivo móvel.</p>
+                        <p>
+                            Acesse o cadastro de clientes, dados de imóveis e
+                            emita recibos de documentos originais direto do seu
+                            computador ou dispositivo móvel.
+                        </p>
                     </div>
                 </div>
-
             </div>
         </section>
 
@@ -560,7 +1660,10 @@ import Button from '../components/Button.astro';
             <div class="container">
                 <div class="diferenciais-header scroll-anim">
                     <h2>Nossos diferenciais</h2>
-                    <p>Um bom software se faz com tecnologia de ponta e respeito ao cliente.</p>
+                    <p>
+                        Um bom software se faz com tecnologia de ponta e
+                        respeito ao cliente.
+                    </p>
                 </div>
 
                 <div class="diferenciais-grid">
@@ -570,7 +1673,11 @@ import Button from '../components/Button.astro';
                             <i class="fa-solid fa-headset"></i>
                         </div>
                         <h3>Suporte com pessoas reais</h3>
-                        <p>Valorizamos o contato humano e a agilidade. Aqui você fala com uma equipe dedicada a tornar o dia a dia do seu escritório mais eficiente!</p>
+                        <p>
+                            Valorizamos o contato humano e a agilidade. Aqui
+                            você fala com uma equipe dedicada a tornar o dia a
+                            dia do seu escritório mais eficiente!
+                        </p>
                     </div>
 
                     <!-- Card 2 -->
@@ -579,7 +1686,11 @@ import Button from '../components/Button.astro';
                             <i class="fa-solid fa-cloud-arrow-down"></i>
                         </div>
                         <h3>Importamos seus dados</h3>
-                        <p>Migramos dados de clientes, imóveis e contatos de outros softwares ou planilhas sem dor de cabeça. Fale com nossa equipe para saber mais.</p>
+                        <p>
+                            Migramos dados de clientes, imóveis e contatos de
+                            outros softwares ou planilhas sem dor de cabeça.
+                            Fale com nossa equipe para saber mais.
+                        </p>
                     </div>
 
                     <!-- Card 3 -->
@@ -588,7 +1699,12 @@ import Button from '../components/Button.astro';
                             <i class="fa-solid fa-laptop"></i>
                         </div>
                         <h3>Treinamento gratuito</h3>
-                        <p>Estamos prontos para te apoiar no início da utilização do sistema. Agende com nosso suporte para esclarecer dúvidas e dominar a gestão de processos imobiliários.</p>
+                        <p>
+                            Estamos prontos para te apoiar no início da
+                            utilização do sistema. Agende com nosso suporte para
+                            esclarecer dúvidas e dominar a gestão de processos
+                            imobiliários.
+                        </p>
                     </div>
 
                     <!-- Card 4 -->
@@ -597,7 +1713,11 @@ import Button from '../components/Button.astro';
                             <i class="fa-regular fa-face-smile"></i>
                         </div>
                         <h3>Não tem fidelidade</h3>
-                        <p>Você continua usando o Documentalista porque aprova o nosso sistema e atendimento, sem contratos de fidelidade ou multas rescisórias.</p>
+                        <p>
+                            Você continua usando o Documentalista porque aprova
+                            o nosso sistema e atendimento, sem contratos de
+                            fidelidade ou multas rescisórias.
+                        </p>
                     </div>
 
                     <!-- Card 5 -->
@@ -606,7 +1726,11 @@ import Button from '../components/Button.astro';
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <h3>Segurança para seus documentos</h3>
-                        <p>Garantimos a proteção dos seus dados, certidões e clientes com criptografia de ponta e backups diários automáticos armazenados na nuvem.</p>
+                        <p>
+                            Garantimos a proteção dos seus dados, certidões e
+                            clientes com criptografia de ponta e backups diários
+                            automáticos armazenados na nuvem.
+                        </p>
                     </div>
 
                     <!-- Card 6 -->
@@ -615,7 +1739,12 @@ import Button from '../components/Button.astro';
                             <i class="fa-solid fa-rocket"></i>
                         </div>
                         <h3>Melhoria contínua</h3>
-                        <p>Ouvimos a comunidade de despachantes e documentalistas imobiliários ativamente. Novas funcionalidades e atualizações são lançadas constantemente com base nas suas sugestões.</p>
+                        <p>
+                            Ouvimos a comunidade de despachantes e
+                            documentalistas imobiliários ativamente. Novas
+                            funcionalidades e atualizações são lançadas
+                            constantemente com base nas suas sugestões.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -625,7 +1754,6 @@ import Button from '../components/Button.astro';
         <section id="seguranca" class="security-section">
             <div class="container">
                 <div class="security-grid">
-
                     <!-- Left Text Content -->
                     <div class="security-content scroll-anim-left">
                         <div class="security-icon">
@@ -633,18 +1761,36 @@ import Button from '../components/Button.astro';
                         </div>
                         <h2>Segurança em primeiro lugar</h2>
                         <div class="divider"></div>
-                        <h3>Tranquilidade total para o armazenamento de documentos, certidões e cadastros</h3>
-                        <p>Para que você navegue e armazene suas informações com absoluta tranquilidade, o DOCUMENTALISTA conta com proteção de última geração em seus servidores na nuvem e em sua interface de acesso.</p>
-                        <p>Todo o tráfego de dados é criptografado, garantindo confidencialidade e segurança na comunicação e no registro de clientes, imóveis e processos.</p>
-                        <p>Além de rigorosos protocolos de proteção, realizamos backup automático diário na base de dados. Suas informações estão sempre resguardadas contra qualquer imprevisto!</p>
+                        <h3>
+                            Tranquilidade total para o armazenamento de
+                            documentos, certidões e cadastros
+                        </h3>
+                        <p>
+                            Para que você navegue e armazene suas informações
+                            com absoluta tranquilidade, o DOCUMENTALISTA conta
+                            com proteção de última geração em seus servidores na
+                            nuvem e em sua interface de acesso.
+                        </p>
+                        <p>
+                            Todo o tráfego de dados é criptografado, garantindo
+                            confidencialidade e segurança na comunicação e no
+                            registro de clientes, imóveis e processos.
+                        </p>
+                        <p>
+                            Além de rigorosos protocolos de proteção, realizamos
+                            backup automático diário na base de dados. Suas
+                            informações estão sempre resguardadas contra
+                            qualquer imprevisto!
+                        </p>
                     </div>
 
                     <!-- Right Visual Dashboard -->
                     <div class="security-visual scroll-anim-right">
-
                         <!-- Floating Badge 1 -->
                         <div class="floating-badge badge-top-right">
-                            <div class="badge-icon green"><i class="fa-solid fa-shield"></i></div>
+                            <div class="badge-icon green">
+                                <i class="fa-solid fa-shield"></i>
+                            </div>
                             <div class="badge-text">
                                 <strong>99.9% uptime</strong>
                                 <span>Disponibilidade garantida</span>
@@ -661,61 +1807,93 @@ import Button from '../components/Button.astro';
                                     <span class="dot green"></span>
                                 </div>
                                 <div class="window-logo">
-                                    <i class="fa-solid fa-file-contract"></i> DOCUMENTALISTA
+                                    <i class="fa-solid fa-file-contract"></i>{" "}
+                                    DOCUMENTALISTA
                                 </div>
                             </div>
 
                             <!-- Dashboard Content -->
                             <div class="dashboard-body">
                                 <div class="dashboard-title">
-                                    <div class="dash-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <div class="dash-icon">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
                                     <div>
                                         <h4>Segurança de alto nível</h4>
-                                        <span class="status-success"><i class="fa-solid fa-circle"></i> Seu escritório está protegido!</span>
+                                        <span class="status-success">
+                                            <i class="fa-solid fa-circle"></i>{" "}
+                                            Seu escritório está protegido!
+                                        </span>
                                     </div>
                                 </div>
 
                                 <div class="security-list">
                                     <!-- Item 1 -->
                                     <div class="security-item">
-                                        <div class="item-icon bg-green"><i class="fa-solid fa-lock"></i></div>
+                                        <div class="item-icon bg-green">
+                                            <i class="fa-solid fa-lock"></i>
+                                        </div>
                                         <div class="item-info">
                                             <h5>Criptografia SSL/TLS</h5>
-                                            <span>Tráfego 100% criptografado</span>
+                                            <span>
+                                                Tráfego 100% criptografado
+                                            </span>
                                         </div>
-                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i> Ativo
+                                        <div class="item-status status-green">
+                                            <i class="fa-solid fa-circle"></i>{" "}
+                                            Ativo
                                         </div>
                                     </div>
                                     <!-- Item 2 -->
                                     <div class="security-item">
-                                        <div class="item-icon bg-blue"><i class="fa-solid fa-server"></i></div>
+                                        <div class="item-icon bg-blue">
+                                            <i class="fa-solid fa-server"></i>
+                                        </div>
                                         <div class="item-info">
                                             <h5>Servidores Protegidos</h5>
-                                            <span>Infraestrutura física e virtual blindada</span>
+                                            <span>
+                                                Infraestrutura física e virtual
+                                                blindada
+                                            </span>
                                         </div>
-                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i> Online
+                                        <div class="item-status status-green">
+                                            <i class="fa-solid fa-circle"></i>{" "}
+                                            Online
                                         </div>
                                     </div>
                                     <!-- Item 3 -->
                                     <div class="security-item">
-                                        <div class="item-icon bg-purple"><i class="fa-solid fa-clock-rotate-left"></i>
+                                        <div class="item-icon bg-purple">
+                                            <i class="fa-solid fa-clock-rotate-left"></i>
                                         </div>
                                         <div class="item-info">
                                             <h5>Backup Automático Diário</h5>
-                                            <span>Cópia de segurança diária de todos os dados</span>
+                                            <span>
+                                                Cópia de segurança diária de
+                                                todos os dados
+                                            </span>
                                         </div>
-                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i>
-                                            Atualizado</div>
+                                        <div class="item-status status-green">
+                                            <i class="fa-solid fa-circle"></i>
+                                            Atualizado
+                                        </div>
                                     </div>
                                     <!-- Item 4 -->
                                     <div class="security-item">
-                                        <div class="item-icon bg-orange"><i class="fa-solid fa-file-shield"></i></div>
+                                        <div class="item-icon bg-orange">
+                                            <i class="fa-solid fa-file-shield"></i>
+                                        </div>
                                         <div class="item-info">
                                             <h5>Proteção de Dados</h5>
-                                            <span>Conformidade total com privacidade e LGPD</span>
+                                            <span>
+                                                Conformidade total com
+                                                privacidade e LGPD
+                                            </span>
                                         </div>
-                                        <div class="item-status status-green"><i class="fa-solid fa-circle"></i>
-                                            Conforme</div>
+                                        <div class="item-status status-green">
+                                            <i class="fa-solid fa-circle"></i>
+                                            Conforme
+                                        </div>
                                     </div>
                                 </div>
 
@@ -723,58 +1901,57 @@ import Button from '../components/Button.astro';
                                     <div class="progress-bar">
                                         <div class="progress-fill"></div>
                                     </div>
-                                    <div class="progress-text">4/4 protegidos</div>
+                                    <div class="progress-text">
+                                        4/4 protegidos
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Floating Badge 2 -->
                         <div class="floating-badge badge-bottom-left">
-                            <div class="badge-icon teal"><i class="fa-solid fa-list-check"></i></div>
+                            <div class="badge-icon teal">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
                             <div class="badge-text">
                                 <strong>Backup diário</strong>
                                 <span>Recuperação rápida de dados</span>
                             </div>
                         </div>
-
                     </div>
-
                 </div>
             </div>
         </section>
 
         <!-- FAQ Section -->
-        <section id="faq" class="diferenciais-section" style="background: rgba(255, 255, 255, 0.02); border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <section
+            id="faq"
+            class="diferenciais-section"
+            style="background: rgba(255, 255, 255, 0.02); border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05);"
+        >
             <div class="container">
                 <div class="diferenciais-header scroll-anim">
                     <h2>Perguntas Frequentes</h2>
-                    <p>Tire suas dúvidas sobre o software Documentalista.</p>
+                    <p>
+                        Tire suas dúvidas sobre esteira de crédito,
+                        regularização, certidões e gestão imobiliária com o
+                        Documentalista.
+                    </p>
                 </div>
 
                 <div class="diferenciais-grid">
-                    <div class="diferencial-card scroll-anim">
-                        <div class="diferencial-icon">
-                            <i class="fa-solid fa-circle-question"></i>
+                    {faqItems.map((item, index) => (
+                        <div
+                            class="diferencial-card scroll-anim"
+                            style={`transition-delay: ${(index % 3) * 0.1}s;`}
+                        >
+                            <div class="diferencial-icon">
+                                <i class="fa-solid fa-circle-question"></i>
+                            </div>
+                            <h3>{item.question}</h3>
+                            <p>{item.answer}</p>
                         </div>
-                        <h3>Posso cancelar quando quiser?</h3>
-                        <p>Sim. Você pode cancelar quando quiser. Só pague enquanto usar e estiver satisfeito com o sistema.</p>
-                    </div>
-
-                    <div class="diferencial-card scroll-anim">
-                        <div class="diferencial-icon">
-                            <i class="fa-solid fa-calculator"></i>
-                        </div>
-                        <h3>Além da mensalidade tenho algum custo a mais?</h3>
-                        <p>Você só paga a mensalidade de acordo com a quantidade de usuários contratada para a sua empresa.</p>
-                    </div>
-
-                    <div class="diferencial-card scroll-anim">
-                        <div class="diferencial-icon">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3>Como é garantida a segurança dos dados?</h3>
-                        <p>O Documentalista utiliza criptografia avançada e backups diários automáticos para resguardar todos os arquivos e cadastros do seu escritório.</p>
-                    </div>
+                    ))}
                 </div>
             </div>
         </section>
@@ -784,86 +1961,215 @@ import Button from '../components/Button.astro';
             <div class="container">
                 <div class="pricing-header scroll-anim">
                     <h2>Planos e Preços Documentalista</h2>
-                    <p>Feito especialmente para Despachantes Imobiliários, Documentalistas e Escritórios de Regularização. Escolha a opção ideal para a sua equipe.</p>
+                    <p>
+                        Feito especialmente para Despachantes Imobiliários,
+                        Documentalistas e Escritórios de Regularização. Escolha
+                        a opção ideal para a sua equipe.
+                    </p>
                 </div>
 
                 <div class="team-picker scroll-anim">
                     <label class="team-picker-field">
                         <span>Escolha o tamanho da equipe:</span>
-                        <select id="team-size" class="team-picker-select" aria-label="Tamanho da equipe"></select>
+                        <select
+                            id="team-size"
+                            class="team-picker-select"
+                            aria-label="Tamanho da equipe"
+                        ></select>
                     </label>
-                    <div class="billing-toggle" role="group" aria-label="Periodicidade">
-                        <button type="button" class="billing-btn active" data-billing="monthly">Mensal</button>
-                        <button type="button" class="billing-btn" data-billing="annual">Anual <small data-save-label></small></button>
+                    <div
+                        class="billing-toggle"
+                        role="group"
+                        aria-label="Periodicidade"
+                    >
+                        <button
+                            type="button"
+                            class="billing-btn active"
+                            data-billing="monthly"
+                        >
+                            Mensal
+                        </button>
+                        <button
+                            type="button"
+                            class="billing-btn"
+                            data-billing="annual"
+                        >
+                            Anual <small data-save-label></small>
+                        </button>
                     </div>
                 </div>
 
                 <div class="pricing-grid">
                     <!-- Plan 1: 1 Usuário -->
-                    <div class="pricing-card scroll-anim" data-plan data-min="1" data-max="1" data-monthly="59.90" data-annual-month="54.90" data-annual-total="658.80">
+                    <div
+                        class="pricing-card scroll-anim"
+                        data-plan
+                        data-min="1"
+                        data-max="1"
+                        data-monthly="59.90"
+                        data-annual-month="54.90"
+                        data-annual-total="658.80"
+                    >
                         <div class="popular-badge" data-badge hidden></div>
                         <div class="plan-name">1 Usuário</div>
-                        <div class="plan-desc">Ideal para despachantes autônomos e pequenos escritórios de documentação imobiliária.</div>
+                        <div class="plan-desc">
+                            Ideal para despachantes autônomos e pequenos
+                            escritórios de documentação imobiliária.
+                        </div>
                         <div class="plan-price">
                             <span class="currency">R$</span>
                             <span class="amount" data-amount></span>
                             <span class="period" data-period></span>
                         </div>
-                        <div class="plan-total" data-total>Para 1 usuário</div>
-                        <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="outline" class="plan-btn">Testar 15 dias grátis</Button>
+                        <div class="plan-total" data-total>
+                            Para 1 usuário
+                        </div>
+                        <Button
+                            href="https://app.documentalista.com.br/register?type=p"
+                            target="_blank"
+                            variant="outline"
+                            class="plan-btn"
+                        >
+                            Testar 15 dias grátis
+                        </Button>
                         <div class="plan-features">
                             <ul>
-                                <li><i class="fa-solid fa-check"></i> Cadastro de 1 empresa</li>
-                                <li><i class="fa-solid fa-check"></i> Até 2 GB de armazenamento</li>
-                                <li><i class="fa-solid fa-check"></i> Todas as funcionalidades inclusas</li>
-                                <li><i class="fa-solid fa-check"></i> Ordens de serviço e recibos</li>
-                                <li><i class="fa-solid fa-check"></i> Relatórios gerenciais em PDF/Excel</li>
-                                <li><i class="fa-solid fa-check"></i> Suporte técnico e atualizações</li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Cadastro
+                                    de 1 empresa
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Até 2 GB
+                                    de armazenamento
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Todas as
+                                    funcionalidades inclusas
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Ordens de
+                                    serviço e recibos
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Relatórios
+                                    gerenciais em PDF/Excel
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Suporte
+                                    técnico e atualizações
+                                </li>
                             </ul>
                         </div>
                     </div>
 
                     <!-- Plan 2: 2 a 5 Usuários (Highlighted) -->
-                    <div class="pricing-card popular scroll-anim" data-plan data-min="2" data-max="5" data-monthly="47.90" data-annual-month="43.90" data-annual-total="526.80">
+                    <div
+                        class="pricing-card popular scroll-anim"
+                        data-plan
+                        data-min="2"
+                        data-max="5"
+                        data-monthly="47.90"
+                        data-annual-month="43.90"
+                        data-annual-total="526.80"
+                    >
                         <div class="popular-badge" data-badge hidden></div>
                         <div class="plan-name">2 a 5 Usuários</div>
-                        <div class="plan-desc">A solução completa para escritórios de despachante e imobiliárias em crescimento.</div>
+                        <div class="plan-desc">
+                            A solução completa para escritórios de despachante e
+                            imobiliárias em crescimento.
+                        </div>
                         <div class="plan-price">
                             <span class="currency">R$</span>
                             <span class="amount" data-amount></span>
                             <span class="period" data-period></span>
                         </div>
-                        <div class="plan-total" data-total>Para 2 a 5 usuários</div>
-                        <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="primary" class="plan-btn">Testar 15 dias grátis</Button>
+                        <div class="plan-total" data-total>
+                            Para 2 a 5 usuários
+                        </div>
+                        <Button
+                            href="https://app.documentalista.com.br/register?type=p"
+                            target="_blank"
+                            variant="primary"
+                            class="plan-btn"
+                        >
+                            Testar 15 dias grátis
+                        </Button>
                         <div class="plan-features">
                             <ul>
-                                <li><i class="fa-solid fa-check"></i> Cadastro de 1 matriz e 1 filial</li>
-                                <li><i class="fa-solid fa-check"></i> Até 5 GB de armazenamento</li>
-                                <li><i class="fa-solid fa-check"></i> Todas as funcionalidades inclusas</li>
-                                <li><i class="fa-solid fa-check"></i> Gestão de usuários e permissões</li>
-                                <li><i class="fa-solid fa-check"></i> Suporte prioritário</li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Cadastro
+                                    de 1 matriz e 1 filial
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Até 5 GB
+                                    de armazenamento
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Todas as
+                                    funcionalidades inclusas
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Gestão de
+                                    usuários e permissões
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Suporte
+                                    prioritário
+                                </li>
                             </ul>
                         </div>
                     </div>
 
                     <!-- Plan 3: Acima de 5 Usuários -->
-                    <div class="pricing-card scroll-anim" data-plan data-min="6" data-max="9999" data-monthly="41.90" data-annual-month="36.90" data-annual-total="442.80">
+                    <div
+                        class="pricing-card scroll-anim"
+                        data-plan
+                        data-min="6"
+                        data-max="9999"
+                        data-monthly="41.90"
+                        data-annual-month="36.90"
+                        data-annual-total="442.80"
+                    >
                         <div class="popular-badge" data-badge hidden></div>
                         <div class="plan-name">Acima de 5 Usuários</div>
-                        <div class="plan-desc">Para grandes escritórios, assessorias imobiliárias e redes de despachantes que buscam máxima capacidade.</div>
+                        <div class="plan-desc">
+                            Para grandes escritórios, assessorias imobiliárias e
+                            redes de despachantes que buscam máxima capacidade.
+                        </div>
                         <div class="plan-price">
                             <span class="currency">R$</span>
                             <span class="amount" data-amount></span>
                             <span class="period" data-period></span>
                         </div>
-                        <div class="plan-total" data-total>Para 6 ou mais usuários</div>
-                        <Button href="https://app.documentalista.com.br/register?type=p" target="_blank" variant="outline" class="plan-btn">Testar 15 dias grátis</Button>
+                        <div class="plan-total" data-total>
+                            Para 6 ou mais usuários
+                        </div>
+                        <Button
+                            href="https://app.documentalista.com.br/register?type=p"
+                            target="_blank"
+                            variant="outline"
+                            class="plan-btn"
+                        >
+                            Testar 15 dias grátis
+                        </Button>
                         <div class="plan-features">
                             <ul>
-                                <li><i class="fa-solid fa-check"></i> Cadastro ilimitado de empresas</li>
-                                <li><i class="fa-solid fa-check"></i> Até 8 GB de armazenamento</li>
-                                <li><i class="fa-solid fa-check"></i> Todas as funcionalidades inclusas</li>
-                                <li><i class="fa-solid fa-check"></i> Suporte VIP e gerente dedicado</li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Cadastro
+                                    ilimitado de empresas
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Até 8 GB
+                                    de armazenamento
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Todas as
+                                    funcionalidades inclusas
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Suporte
+                                    VIP e gerente dedicado
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -878,27 +2184,83 @@ import Button from '../components/Button.astro';
                     <div class="cta-content">
                         <!-- Avatares -->
                         <div class="cta-avatars">
-                            <img src="https://i.pravatar.cc/150?img=1" alt="Especialista de Atendimento 1" width="48" height="48" loading="lazy" decoding="async">
-                            <img src="https://i.pravatar.cc/150?img=5" alt="Especialista de Atendimento 2" width="48" height="48" loading="lazy" decoding="async">
-                            <img src="https://i.pravatar.cc/150?img=8" alt="Especialista de Atendimento 3" width="48" height="48" loading="lazy" decoding="async">
+                            <img
+                                src="https://i.pravatar.cc/150?img=1"
+                                alt="Especialista de Atendimento 1"
+                                width="48"
+                                height="48"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <img
+                                src="https://i.pravatar.cc/150?img=5"
+                                alt="Especialista de Atendimento 2"
+                                width="48"
+                                height="48"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <img
+                                src="https://i.pravatar.cc/150?img=8"
+                                alt="Especialista de Atendimento 3"
+                                width="48"
+                                height="48"
+                                loading="lazy"
+                                decoding="async"
+                            />
                         </div>
 
                         <div class="cta-authority-badge">
                             <i class="fa-solid fa-award"></i>
-                            <span>Mais de 10 Anos de Experiência em Tecnologia e Documentação</span>
+                            <span>
+                                Mais de 10 Anos de Experiência em Tecnologia e
+                                Documentação
+                            </span>
                         </div>
 
-                        <h2>Estamos aqui para te ajudar com segurança e experiência!</h2>
-                        <p>Com <strong>mais de 10 anos de atuação em sistemas de gestão e documentação</strong>, o Documentalista é garantia de <strong>credibilidade, estabilidade e proteção total dos seus processos imobiliários</strong>. Descubra como simplificar o dia a dia do seu escritório de despachante imobiliário com quem realmente entende do assunto. Entre em contato conosco! 💙</p>
+                        <h2>
+                            Estamos aqui para te ajudar com segurança e
+                            experiência!
+                        </h2>
+                        <p>
+                            Com{" "}
+                            <strong>
+                                mais de 10 anos de atuação em sistemas de gestão
+                                e documentação
+                            </strong>
+                            , o Documentalista é garantia de{" "}
+                            <strong>
+                                credibilidade, estabilidade e proteção total dos
+                                seus processos imobiliários
+                            </strong>
+                            . Descubra como simplificar o dia a dia do seu
+                            escritório de despachante imobiliário com quem
+                            realmente entende do assunto. Entre em contato
+                            conosco! 💙
+                        </p>
 
-                        <Button href="https://wa.me/5547991278324" target="_blank" variant="white">
-                            <i class="fa-brands fa-whatsapp"></i> Conversar no WhatsApp
+                        <Button
+                            href="https://wa.me/5547991278324"
+                            target="_blank"
+                            variant="white"
+                        >
+                            <i class="fa-brands fa-whatsapp"></i> Conversar no
+                            WhatsApp
                         </Button>
 
                         <div class="cta-trust-highlights">
-                            <div class="cta-trust-item"><i class="fa-solid fa-shield-halved"></i> +10 Anos de Tradição</div>
-                            <div class="cta-trust-item"><i class="fa-solid fa-lock"></i> Segurança & Backup em Nuvem</div>
-                            <div class="cta-trust-item"><i class="fa-solid fa-headset"></i> Atendimento por Pessoas Reais</div>
+                            <div class="cta-trust-item">
+                                <i class="fa-solid fa-shield-halved"></i> +10
+                                Anos de Tradição
+                            </div>
+                            <div class="cta-trust-item">
+                                <i class="fa-solid fa-lock"></i> Segurança &
+                                Backup em Nuvem
+                            </div>
+                            <div class="cta-trust-item">
+                                <i class="fa-solid fa-headset"></i> Atendimento
+                                por Pessoas Reais
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -968,7 +2330,7 @@ import Button from '../components/Button.astro';
         margin: -1.25rem 0 1.5rem;
         font-size: 0.9rem;
         line-height: 1.5;
-        color: var(--text-muted, #64748B);
+        color: var(--text-muted, #64748b);
     }
     .plan-total strong {
         color: var(--color-secondary);
@@ -1023,7 +2385,10 @@ import Button from '../components/Button.astro';
         opacity: 0;
         visibility: hidden;
         transform: translateY(6px) scale(0.985);
-        transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.75s;
+        transition:
+            opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+            visibility 0.75s;
         pointer-events: none;
         z-index: 1;
     }
@@ -1043,7 +2408,9 @@ import Button from '../components/Button.astro';
         border-top-left-radius: 18px;
         border-bottom-left-radius: 12px;
         display: block;
-        box-shadow: -10px 15px 35px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+        box-shadow:
+            -10px 15px 35px rgba(0, 0, 0, 0.12),
+            0 0 0 1px rgba(0, 0, 0, 0.04);
     }
 
     /* Controles e Indicadores de Transição */
@@ -1062,7 +2429,9 @@ import Button from '../components/Button.astro';
         border: 1px solid rgba(255, 255, 255, 0.22);
         padding: 0.35rem 0.45rem;
         border-radius: 9999px;
-        box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.1);
+        box-shadow:
+            0 12px 30px -5px rgba(0, 0, 0, 0.3),
+            0 2px 8px rgba(0, 0, 0, 0.1);
         max-width: calc(100% - 2rem);
     }
 
@@ -1119,30 +2488,237 @@ import Button from '../components/Button.astro';
             font-size: 0.7rem;
         }
     }
+
+    /* Hero Tags Bar */
+    .hero-tags-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.5rem;
+    }
+    .hero-tag-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.8rem;
+        background: rgba(18, 74, 110, 0.06);
+        border: 1px solid rgba(18, 74, 110, 0.12);
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--color-secondary);
+    }
+    .hero-tag-item i {
+        color: #00a68a;
+        font-size: 0.8rem;
+    }
+
+    /* Nichos e Especialidades */
+    .nichos-section {
+        padding: 6rem 0;
+        position: relative;
+        background: linear-gradient(
+            180deg,
+            rgba(18, 74, 110, 0.02) 0%,
+            rgba(0, 194, 159, 0.04) 100%
+        );
+        border-top: 1px solid rgba(18, 74, 110, 0.06);
+        border-bottom: 1px solid rgba(18, 74, 110, 0.06);
+    }
+    .nichos-header {
+        text-align: center;
+        max-width: 820px;
+        margin: 0 auto 3.5rem;
+    }
+    .nichos-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1.1rem;
+        border-radius: 999px;
+        background: rgba(0, 194, 159, 0.12);
+        color: #008770;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 1rem;
+    }
+    .nichos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 1.75rem;
+        margin-bottom: 4rem;
+    }
+    .nicho-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 2.2rem 1.8rem;
+        box-shadow: 0 10px 30px rgba(18, 74, 110, 0.06);
+        border: 1px solid rgba(18, 74, 110, 0.08);
+        display: flex;
+        flex-direction: column;
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+    .nicho-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 40px rgba(18, 74, 110, 0.12);
+    }
+    .nicho-icon-wrapper {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #124a6e 0%, #1e668f 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+    .nicho-card h3 {
+        font-size: 1.22rem;
+        font-weight: 700;
+        color: var(--color-secondary);
+        margin-bottom: 0.75rem;
+        line-height: 1.35;
+    }
+    .nicho-card p {
+        font-size: 0.94rem;
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+    }
+    .nicho-tags {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+    .nicho-tag {
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.3rem 0.65rem;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #334155;
+    }
+
+    /* Caixa Topo de Funil: Planilhas vs Sistema */
+    .planilhas-box {
+        background: linear-gradient(135deg, #124a6e 0%, #0d324b 100%);
+        border-radius: 20px;
+        padding: 3.5rem 2.5rem;
+        color: #ffffff;
+        box-shadow: 0 20px 45px rgba(18, 74, 110, 0.2);
+    }
+    .planilhas-header {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 2.5rem;
+    }
+    .planilhas-header h3 {
+        font-size: 1.85rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+        color: #ffffff;
+    }
+    .planilhas-header p {
+        font-size: 1.05rem;
+        color: #cbd5e1;
+        line-height: 1.6;
+    }
+    .planilhas-comparison-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .comparison-col {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 1.8rem;
+    }
+    .comparison-col.highlight {
+        background: rgba(0, 194, 159, 0.1);
+        border-color: rgba(0, 194, 159, 0.35);
+    }
+    .comparison-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+    .comparison-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+    .comparison-list li {
+        font-size: 0.92rem;
+        line-height: 1.5;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        color: #e2e8f0;
+    }
+    .comparison-list li i.fa-xmark {
+        color: #f87171;
+        margin-top: 3px;
+    }
+    .comparison-list li i.fa-check {
+        color: #34d399;
+        margin-top: 3px;
+    }
+    .planilhas-footer-cta {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    @media (max-width: 768px) {
+        .planilhas-box {
+            padding: 2.2rem 1.5rem;
+        }
+        .planilhas-header h3 {
+            font-size: 1.45rem;
+        }
+    }
 </style>
 
 <script is:inline>
-    (function() {
-        const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        const select = document.getElementById('team-size');
-        const cards = Array.from(document.querySelectorAll('[data-plan]'));
-        const buttons = Array.from(document.querySelectorAll('[data-billing]'));
+    (function () {
+        const brl = (v) =>
+            v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        const select = document.getElementById("team-size");
+        const cards = Array.from(document.querySelectorAll("[data-plan]"));
+        const buttons = Array.from(document.querySelectorAll("[data-billing]"));
         if (!select || !cards.length) return;
 
-        let billing = 'monthly';
+        let billing = "monthly";
         const MAX = 30;
 
         for (let n = 1; n <= MAX; n++) {
-            const opt = document.createElement('option');
+            const opt = document.createElement("option");
             opt.value = String(n);
-            opt.textContent = n + (n === 1 ? ' usuário' : ' usuários');
+            opt.textContent = n + (n === 1 ? " usuário" : " usuários");
             select.appendChild(opt);
         }
-        const many = document.createElement('option');
+        const many = document.createElement("option");
         many.value = String(MAX + 1);
-        many.textContent = 'Mais de ' + MAX + ' usuários';
+        many.textContent = "Mais de " + MAX + " usuários";
         select.appendChild(many);
-        select.value = '3';
+        select.value = "3";
 
         function render() {
             const n = parseInt(select.value, 10);
@@ -1154,52 +2730,92 @@ import Button from '../components/Button.astro';
                 const annualMonth = parseFloat(card.dataset.annualMonth);
                 const annualTotal = parseFloat(card.dataset.annualTotal);
                 const match = n >= min && n <= max;
-                const annual = billing === 'annual';
+                const annual = billing === "annual";
                 const perUser = annual ? annualMonth : monthly;
                 const single = max === 1;
 
-                card.classList.toggle('popular', match);
-                card.classList.toggle('dimmed', !match);
-                const btn = card.querySelector('.plan-btn');
-                btn.classList.toggle('btn-primary', match);
-                btn.classList.toggle('btn-outline', !match);
-                const badge = card.querySelector('[data-badge]');
+                card.classList.toggle("popular", match);
+                card.classList.toggle("dimmed", !match);
+                const btn = card.querySelector(".plan-btn");
+                btn.classList.toggle("btn-primary", match);
+                btn.classList.toggle("btn-outline", !match);
+                const badge = card.querySelector("[data-badge]");
                 badge.hidden = !match;
-                badge.textContent = n >= 2 && n <= 5 ? 'Mais Escolhido' : 'Recomendado para sua equipe';
+                badge.textContent =
+                    n >= 2 && n <= 5
+                        ? "Mais Escolhido"
+                        : "Recomendado para sua equipe";
 
-                card.querySelector('[data-amount]').textContent = perUser.toFixed(2).replace('.', ',');
-                card.querySelector('[data-period]').textContent = single ? '/mês' : '/mês por usuário';
+                card.querySelector("[data-amount]").textContent = perUser
+                    .toFixed(2)
+                    .replace(".", ",");
+                card.querySelector("[data-period]").textContent = single
+                    ? "/mês"
+                    : "/mês por usuário";
 
-                const total = card.querySelector('[data-total]');
+                const total = card.querySelector("[data-total]");
                 if (!match) {
-                    total.textContent = min === 1 ? 'Para 1 usuário' : (max > 100 ? 'Para 6 ou mais usuários' : 'Para ' + min + ' a ' + max + ' usuários');
+                    total.textContent =
+                        min === 1
+                            ? "Para 1 usuário"
+                            : max > 100
+                              ? "Para 6 ou mais usuários"
+                              : "Para " + min + " a " + max + " usuários";
                 } else if (overMax) {
-                    total.innerHTML = 'Mais de ' + MAX + ' usuários? <strong>Fale com um especialista</strong> para uma proposta sob medida.';
+                    total.innerHTML =
+                        "Mais de " +
+                        MAX +
+                        " usuários? <strong>Fale com um especialista</strong> para uma proposta sob medida.";
                 } else if (annual) {
                     const tot = n * annualTotal;
                     const saving = n * monthly * 12 - tot;
-                    total.innerHTML = 'Total de <strong>' + brl(n * annualMonth) + '/mês</strong>, cobrados anualmente (' + brl(tot) + '/ano)' +
-                        '<span class="plan-total-save">Economia de ' + brl(saving) + ' por ano</span>';
+                    total.innerHTML =
+                        "Total de <strong>" +
+                        brl(n * annualMonth) +
+                        "/mês</strong>, cobrados anualmente (" +
+                        brl(tot) +
+                        "/ano)" +
+                        '<span class="plan-total-save">Economia de ' +
+                        brl(saving) +
+                        " por ano</span>";
                 } else {
-                    total.innerHTML = 'Total de <strong>' + brl(n * monthly) + '/mês</strong> para ' + n + (n === 1 ? ' usuário' : ' usuários');
+                    total.innerHTML =
+                        "Total de <strong>" +
+                        brl(n * monthly) +
+                        "/mês</strong> para " +
+                        n +
+                        (n === 1 ? " usuário" : " usuários");
                 }
             });
 
-            const ref = cards.find((c) => n >= parseInt(c.dataset.min, 10) && n <= parseInt(c.dataset.max, 10)) || cards[1];
+            const ref =
+                cards.find(
+                    (c) =>
+                        n >= parseInt(c.dataset.min, 10) &&
+                        n <= parseInt(c.dataset.max, 10),
+                ) || cards[1];
             const m = parseFloat(ref.dataset.monthly);
             const a = parseFloat(ref.dataset.annualMonth);
-            document.querySelector('[data-save-label]').textContent = 'economize ' + Math.round((1 - a / m) * 100) + '%';
-            buttons.forEach((b) => b.classList.toggle('active', b.dataset.billing === billing));
+            document.querySelector("[data-save-label]").textContent =
+                "economize " + Math.round((1 - a / m) * 100) + "%";
+            buttons.forEach((b) =>
+                b.classList.toggle("active", b.dataset.billing === billing),
+            );
         }
 
-        select.addEventListener('change', render);
-        buttons.forEach((b) => b.addEventListener('click', () => { billing = b.dataset.billing; render(); }));
+        select.addEventListener("change", render);
+        buttons.forEach((b) =>
+            b.addEventListener("click", () => {
+                billing = b.dataset.billing;
+                render();
+            }),
+        );
         render();
     })();
 </script>
 
 <script is:inline>
-    (function() {
+    (function () {
         let carouselTimer = null;
         const AUTOPLAY_INTERVAL = 4500;
 
@@ -1209,11 +2825,11 @@ import Button from '../components/Button.astro';
                 carouselTimer = null;
             }
 
-            const carousel = document.getElementById('osCarousel');
+            const carousel = document.getElementById("osCarousel");
             if (!carousel) return;
 
-            const slides = carousel.querySelectorAll('.tab-carousel-slide');
-            const pills = carousel.querySelectorAll('.tab-carousel-pill');
+            const slides = carousel.querySelectorAll(".tab-carousel-slide");
+            const pills = carousel.querySelectorAll(".tab-carousel-pill");
             if (!slides.length || !pills.length) return;
 
             let currentIndex = 0;
@@ -1223,15 +2839,18 @@ import Button from '../components/Button.astro';
                 currentIndex = (index + slides.length) % slides.length;
                 slides.forEach((slide, i) => {
                     if (i === currentIndex) {
-                        slide.classList.add('active');
+                        slide.classList.add("active");
                     } else {
-                        slide.classList.remove('active');
+                        slide.classList.remove("active");
                     }
                 });
                 pills.forEach((pill, i) => {
                     const isActive = i === currentIndex;
-                    pill.classList.toggle('active', isActive);
-                    pill.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    pill.classList.toggle("active", isActive);
+                    pill.setAttribute(
+                        "aria-selected",
+                        isActive ? "true" : "false",
+                    );
                 });
             }
 
@@ -1242,9 +2861,12 @@ import Button from '../components/Button.astro';
             }
 
             pills.forEach((pill) => {
-                pill.addEventListener('click', (e) => {
+                pill.addEventListener("click", (e) => {
                     e.preventDefault();
-                    const targetIndex = parseInt(pill.getAttribute('data-slide-target') || '0', 10);
+                    const targetIndex = parseInt(
+                        pill.getAttribute("data-slide-target") || "0",
+                        10,
+                    );
                     goToSlide(targetIndex);
                     if (carouselTimer) {
                         clearInterval(carouselTimer);
@@ -1253,28 +2875,37 @@ import Button from '../components/Button.astro';
                 });
             });
 
-            carousel.addEventListener('mouseenter', () => {
+            carousel.addEventListener("mouseenter", () => {
                 isPaused = true;
             });
-            carousel.addEventListener('mouseleave', () => {
+            carousel.addEventListener("mouseleave", () => {
                 isPaused = false;
             });
-            carousel.addEventListener('touchstart', () => {
-                isPaused = true;
-            }, { passive: true });
-            carousel.addEventListener('touchend', () => {
-                setTimeout(() => { isPaused = false; }, 3000);
-            }, { passive: true });
+            carousel.addEventListener(
+                "touchstart",
+                () => {
+                    isPaused = true;
+                },
+                { passive: true },
+            );
+            carousel.addEventListener(
+                "touchend",
+                () => {
+                    setTimeout(() => {
+                        isPaused = false;
+                    }, 3000);
+                },
+                { passive: true },
+            );
 
             carouselTimer = setInterval(nextSlide, AUTOPLAY_INTERVAL);
         }
 
-        document.addEventListener('astro:page-load', initOsCarousel);
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initOsCarousel);
+        document.addEventListener("astro:page-load", initOsCarousel);
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initOsCarousel);
         } else {
             initOsCarousel();
         }
     })();
 </script>
-

@@ -1,20 +1,21 @@
 ---
 // src/layouts/Layout.astro
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import LgpdConsent from '../components/LgpdConsent.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
-import { ClientRouter } from 'astro:transitions';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LgpdConsent from "../components/LgpdConsent.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   title?: string;
   description?: string;
   canonicalUrl?: string;
   image?: string;
-  type?: 'website' | 'article';
+  type?: "website" | "article";
   articleDate?: string;
   articleAuthor?: string;
   keywords?: string;
+  faqSchema?: Array<{ question: string; answer: string }>;
 }
 
 const {
@@ -25,85 +26,121 @@ const {
   type = "website",
   articleDate,
   articleAuthor,
-  keywords = "sistema para despachante imobiliario, software documentalista imobiliario, despachante imobiliario, gestao de processos imobiliarios, regularizacao de imoveis, certidoes imobiliarias, cartorio de registro de imoveis, ordem de servico imobiliaria, ITBI, escrituras e registros, assessoria imobiliaria, correspondente bancario"
+  keywords = "software esteira de crédito imobiliário, controle de processos de financiamento imobiliário, sistema acompanhamento de escrituras e registros, gestão de pós-venda imobiliário, sistema para emissão de certidões imobiliárias, consulta de matrícula de imóvel online, automação de certidões negativas imóveis, robô busca certidões cartório, software checklist documentação imobiliária, sistema organização documentos compra e venda imóvel, plataforma envio de documentos financiamento, sistema para regularização de imóveis, software para gestão de REURB, sistema para processos de usucapião extrajudicial, software controle de averbação e habite-se, sistema para correspondente Caixa Aqui, CRM para correspondente bancário imobiliário, gestão de contratos habitacionais, planilha controle de processos despachante imobiliário, planilha acompanhamento de financiamento imobiliário, checklist documentos compra e venda imóvel pdf, como organizar processos de regularização de imóveis, como controlar prazos de certidões imobiliárias, sistema para despachante imobiliario, software documentalista imobiliario",
+  faqSchema = [],
 } = Astro.props;
 
-const canonical = canonicalUrl || (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : new URL(Astro.url.pathname, Astro.url).href);
+const canonical =
+  canonicalUrl ||
+  (Astro.site
+    ? new URL(Astro.url.pathname, Astro.site).href
+    : new URL(Astro.url.pathname, Astro.url).href);
 const fullImage = new URL(image, Astro.site || Astro.url).href;
 
 const baseSchemas: any[] = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "DOCUMENTALISTA",
-    "url": "https://documentalista.com.br",
-    "logo": "https://documentalista.com.br/assets/images/logo.svg",
-    "description": "Software online de gestão para despachantes imobiliários, documentalistas e regularização de imóveis.",
-    "contactPoint": [
+    name: "DOCUMENTALISTA",
+    url: "https://imobiliario.documentalista.com.br",
+    logo: "https://imobiliario.documentalista.com.br/assets/images/logo.svg",
+    description:
+      "Software online de gestão para despachantes imobiliários, esteira de crédito, documentalistas e regularização de imóveis.",
+    contactPoint: [
       {
         "@type": "ContactPoint",
-        "telephone": "+55-47-99127-8324",
-        "contactType": "customer support",
-        "areaServed": "BR",
-        "availableLanguage": "Portuguese"
-      }
-    ]
+        telephone: "+55-47-99127-8324",
+        contactType: "customer support",
+        areaServed: "BR",
+        availableLanguage: "Portuguese",
+      },
+    ],
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "DOCUMENTALISTA",
-    "url": "https://documentalista.com.br",
-    "inLanguage": "pt-BR"
+    name: "DOCUMENTALISTA",
+    url: "https://imobiliario.documentalista.com.br",
+    inLanguage: "pt-BR",
   },
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "DOCUMENTALISTA",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web, Windows, macOS, Android, iOS",
-    "description": "Sistema online simples e eficiente para gestão de processos imobiliários, despachantes e documentalistas, ordens de serviço, controle de certidões, cartórios, ITBI e financeiro.",
-    "url": "https://documentalista.com.br",
-    "offers": {
+    name: "DOCUMENTALISTA",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, Windows, macOS, Android, iOS",
+    description:
+      "Software online para despachante imobiliário, esteira de crédito, controle de processos de financiamento habitacional, certidões negativas, regularização de imóveis (REURB, usucapião extrajudicial) e acompanhamento de escrituras.",
+    url: "https://imobiliario.documentalista.com.br",
+    keywords:
+      "software esteira de crédito imobiliário, controle de financiamento imobiliário, sistema de escrituras e registros, regularização de imóveis, REURB, usucapião extrajudicial, certidões negativas, despachante imobiliário",
+    featureList: [
+      "Software esteira de crédito imobiliário e financiamento habitacional",
+      "Controle de processos de financiamento e contratos habitacionais",
+      "Sistema de acompanhamento de escrituras e registros em cartório",
+      "Gestão de pós-venda imobiliário e documentação",
+      "Automação e controle de certidões negativas e consulta de matrículas",
+      "Checklist de documentação para compra e venda de imóvel",
+      "Plataforma para envio seguro de documentos de clientes",
+      "Gestão de processos de regularização de imóveis e REURB",
+      "Controle de processos de usucapião extrajudicial e averbações de habite-se",
+      "CRM e gestão de processos para Correspondente Bancário Caixa Aqui (Coban)",
+    ],
+    offers: {
       "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "BRL",
-      "description": "15 dias de teste grátis sem compromisso"
+      price: "0",
+      priceCurrency: "BRL",
+      description: "15 dias de teste grátis sem compromisso",
     },
-    "aggregateRating": {
+    aggregateRating: {
       "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120"
-    }
-  }
+      ratingValue: "4.9",
+      reviewCount: "120",
+    },
+  },
 ];
 
-if (type === 'article') {
+if (faqSchema && faqSchema.length > 0) {
+  baseSchemas.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqSchema.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+if (type === "article") {
   baseSchemas.push({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": title,
-    "description": description,
-    "image": fullImage,
-    "url": canonical,
-    "datePublished": articleDate || "2026-01-01",
-    "inLanguage": "pt-BR",
-    "author": {
+    headline: title,
+    description: description,
+    image: fullImage,
+    url: canonical,
+    datePublished: articleDate || "2026-01-01",
+    inLanguage: "pt-BR",
+    author: {
       "@type": "Person",
-      "name": articleAuthor || "DOCUMENTALISTA"
+      name: articleAuthor || "DOCUMENTALISTA",
     },
-    "publisher": {
+    publisher: {
       "@type": "Organization",
-      "name": "DOCUMENTALISTA",
-      "logo": {
+      name: "DOCUMENTALISTA",
+      logo: {
         "@type": "ImageObject",
-        "url": "https://documentalista.com.br/assets/images/logo.svg"
-      }
+        url: "https://documentalista.com.br/assets/images/logo.svg",
+      },
     },
-    "mainEntityOfPage": {
+    mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": canonical
-    }
+      "@id": canonical,
+    },
   });
 }
 ---
@@ -115,92 +152,139 @@ if (type === 'article') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-17497293985"></script>
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=AW-17497293985"
+    ></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-      gtag('config', 'AW-17497293985');
+      gtag("config", "AW-17497293985");
     </script>
 
     <!-- Google Tag Manager -->
-    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MM8W2WS2');</script>
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-MM8W2WS2");
+    </script>
     <!-- End Google Tag Manager -->
 
     <!-- Meta Pixel Code -->
     <script is:inline>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '256280303940598');
-      fbq('track', 'PageView');
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "256280303940598");
+      fbq("track", "PageView");
 
       // Rastrear PageView em navegações do Astro (View Transitions)
-      document.addEventListener('astro:page-load', function() {
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'PageView');
+      document.addEventListener("astro:page-load", function () {
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "PageView");
         }
       });
 
       // Rastreamento automático de cliques nos botões de Experimente / Teste 15 dias grátis
-      document.addEventListener('click', function(e) {
-        var target = e.target && e.target.closest ? e.target.closest('a, button') : null;
-        if (!target) return;
+      document.addEventListener(
+        "click",
+        function (e) {
+          var target =
+            e.target && e.target.closest ? e.target.closest("a, button") : null;
+          if (!target) return;
 
-        var href = (target.getAttribute('href') || '').toLowerCase();
-        var text = (target.textContent || '').trim().toLowerCase();
+          var href = (target.getAttribute("href") || "").toLowerCase();
+          var text = (target.textContent || "").trim().toLowerCase();
 
-        var isRegisterLink = href.indexOf('app.documentalista.com.br/register') !== -1 || href.indexOf('/register') !== -1;
-        var isTrialText = text.indexOf('15 dias') !== -1 || text.indexOf('experimente') !== -1 || text.indexOf('testar') !== -1;
+          var isRegisterLink =
+            href.indexOf("app.documentalista.com.br/register") !== -1 ||
+            href.indexOf("/register") !== -1;
+          var isTrialText =
+            text.indexOf("15 dias") !== -1 ||
+            text.indexOf("experimente") !== -1 ||
+            text.indexOf("testar") !== -1;
 
-        if (isRegisterLink || isTrialText) {
-          if (typeof window.fbq === 'function') {
-            // Evento padrão Lead: essencial para otimização de campanhas de conversão no Meta Ads
-            window.fbq('track', 'Lead', {
-              content_name: target.textContent.trim() || 'Teste 15 dias grátis',
-              content_category: 'Cadastro Grátis',
-              currency: 'BRL',
-              value: 0.00
-            });
+          if (isRegisterLink || isTrialText) {
+            if (typeof window.fbq === "function") {
+              // Evento padrão Lead: essencial para otimização de campanhas de conversão no Meta Ads
+              window.fbq("track", "Lead", {
+                content_name:
+                  target.textContent.trim() || "Teste 15 dias grátis",
+                content_category: "Cadastro Grátis",
+                currency: "BRL",
+                value: 0.0,
+              });
 
-            // Evento personalizado para acompanhamento específico no Gerenciador de Eventos
-            window.fbq('trackCustom', 'CliqueTeste15Dias', {
-              button_text: target.textContent.trim(),
-              destination: target.getAttribute('href') || '',
-              page_location: window.location.href
-            });
+              // Evento personalizado para acompanhamento específico no Gerenciador de Eventos
+              window.fbq("trackCustom", "CliqueTeste15Dias", {
+                button_text: target.textContent.trim(),
+                destination: target.getAttribute("href") || "",
+                page_location: window.location.href,
+              });
+            }
+
+            // Integração complementar com o dataLayer para Google Ads / Analytics
+            if (window.dataLayer) {
+              window.dataLayer.push({
+                event: "conversion_lead_click",
+                button_text: target.textContent.trim(),
+              });
+            }
           }
-
-          // Integração complementar com o dataLayer para Google Ads / Analytics
-          if (window.dataLayer) {
-            window.dataLayer.push({
-              event: 'conversion_lead_click',
-              button_text: target.textContent.trim()
-            });
-          }
-        }
-      }, true);
+        },
+        true,
+      );
     </script>
-    <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=256280303940598&ev=PageView&noscript=1"
-    /></noscript>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=256280303940598&ev=PageView&noscript=1"
+      />
+    </noscript>
     <!-- End Meta Pixel Code -->
 
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="author" content="DOCUMENTALISTA" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <meta name="theme-color" content="#124A6E" />
 
     <!-- Canonical URL & Sitemap -->
@@ -220,8 +304,12 @@ if (type === 'article') {
     <meta property="og:image:secure_url" content={fullImage} />
     <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content="pt_BR" />
-    {type === 'article' && articleDate && <meta property="article:published_time" content={articleDate} />}
-    {type === 'article' && articleAuthor && <meta property="article:author" content={articleAuthor} />}
+    {type === "article" && articleDate && (
+      <meta property="article:published_time" content={articleDate} />
+    )}
+    {type === "article" && articleAuthor && (
+      <meta property="article:author" content={articleAuthor} />
+    )}
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -237,12 +325,30 @@ if (type === 'article') {
 
     <!-- Schema.org Structured Data (JSON-LD) -->
     {baseSchemas.map((schema) => (
-      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schema)}
+      />
     ))}
 
     <!-- Preload Critical LCP Hero Images -->
-    <link rel="preload" as="image" href="/assets/images/hero-documentalista-imobiliario-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/images/hero-documentalista-imobiliario.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/images/hero-documentalista-imobiliario-mobile.webp"
+      type="image/webp"
+      media="(max-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/images/hero-documentalista-imobiliario.webp"
+      type="image/webp"
+      media="(min-width: 769px)"
+      fetchpriority="high"
+    />
 
     <!-- CDN & Fonts Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -269,9 +375,23 @@ if (type === 'article') {
     </noscript>
 
     <!-- Font Awesome (Carregamento assíncrono não-bloqueante para acelerar FCP no mobile) -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
+    <link
+      rel="preload"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      as="style"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      />
+    </noscript>
 
     <!-- CSS Dependencies -->
     <link rel="preload" href="/assets/css/style.css" as="style" />
@@ -279,8 +399,14 @@ if (type === 'article') {
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MM8W2WS2"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-MM8W2WS2"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
     <!-- End Google Tag Manager (noscript) -->
 
     <!-- Ambient Background (Persistido entre páginas) -->
@@ -309,12 +435,28 @@ if (type === 'article') {
 
     <!-- Scripts CDN (Deferidos para não bloquear a renderização no mobile) -->
     <!-- GSAP -->
-    <script is:inline defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script is:inline defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script
+      is:inline
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+    ></script>
+    <script
+      is:inline
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+    ></script>
     <!-- Lenis Smooth Scroll -->
-    <script is:inline defer src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+    <script
+      is:inline
+      defer
+      src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"
+    ></script>
     <!-- Vanilla Tilt -->
-    <script is:inline defer src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script
+      is:inline
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"
+    ></script>
 
     <!-- Main Logic -->
     <script is:inline defer src="/assets/js/main.js"></script>
@@ -322,24 +464,40 @@ if (type === 'article') {
     <!-- UTM & Attribution Persistence (Rastreamento de campanhas e cliques) -->
     <script is:inline>
       (function () {
-        var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
-        var STORE = 'doc_utms';
+        var KEYS = [
+          "utm_source",
+          "utm_medium",
+          "utm_campaign",
+          "utm_content",
+          "utm_term",
+          "fbclid",
+          "gclid",
+        ];
+        var STORE = "doc_utms";
         var params = new URLSearchParams(window.location.search);
         var saved = {};
-        try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) {}
+        try {
+          saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+        } catch (e) {}
 
-        var hasNew = KEYS.some(function (k) { return params.get(k); });
+        var hasNew = KEYS.some(function (k) {
+          return params.get(k);
+        });
         if (hasNew) {
           saved = {};
-          KEYS.forEach(function (k) { if (params.get(k)) saved[k] = params.get(k); });
-          try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+          KEYS.forEach(function (k) {
+            if (params.get(k)) saved[k] = params.get(k);
+          });
+          try {
+            localStorage.setItem(STORE, JSON.stringify(saved));
+          } catch (e) {}
         }
         if (!Object.keys(saved).length) return;
 
         function tag(a) {
           try {
             var url = new URL(a.href, window.location.href);
-            if (url.hostname !== 'app.documentalista.com.br') return;
+            if (url.hostname !== "app.documentalista.com.br") return;
             Object.keys(saved).forEach(function (k) {
               if (!url.searchParams.get(k)) url.searchParams.set(k, saved[k]);
             });
@@ -348,15 +506,19 @@ if (type === 'article') {
         }
 
         function applyTags() {
-          document.querySelectorAll('a[href]').forEach(tag);
+          document.querySelectorAll("a[href]").forEach(tag);
         }
 
         applyTags();
-        document.addEventListener('astro:page-load', applyTags);
-        document.addEventListener('click', function (e) {
-          var a = e.target.closest && e.target.closest('a[href]');
-          if (a) tag(a);
-        }, true);
+        document.addEventListener("astro:page-load", applyTags);
+        document.addEventListener(
+          "click",
+          function (e) {
+            var a = e.target.closest && e.target.closest("a[href]");
+            if (a) tag(a);
+          },
+          true,
+        );
       })();
     </script>
   </body>
